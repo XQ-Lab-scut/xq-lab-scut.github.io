@@ -1,0 +1,63 @@
+---
+layout: none
+permalink: /
+---
+<!doctype html>
+{% assign lab = site.data[page.locale].site %}
+{% assign home = lab.homepage %}
+{% assign hero_intro = home.hero_intro %}
+{% assign lab_name = lab.name | default: 'X-Quest Lab' %}
+{% capture hero_url %}{% include href.html value=home.hero_image %}{% endcapture %}
+<html lang="{{ page.lang | escape }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8f7">
+  <meta name="description" content="{{ lab.description | default: page.t.default_description | normalize_whitespace | escape }}">
+  {% if lab.show_examples %}<meta name="robots" content="noindex">{% endif %}
+  {% if site.url and site.url != '' %}<link rel="canonical" href="{{ page.url | absolute_url | escape }}">{% endif %}
+  <title>{{ lab_name | escape }} | {{ page.t.subtitle | escape }}</title>
+  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="{{ '/assets/css/photo-viewer.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site-footer.css' | relative_url }}">
+  {% include header-assets.html %}
+  <script type="module" src="{{ '/assets/js/home.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#top">{{ page.t.skip_main | escape }}</a>
+  {% include header.html %}
+
+  <main id="top" tabindex="-1">
+    {% if lab.show_examples %}<p class="template-preview-note container">{{ page.t.preview_note | escape }}</p>{% endif %}
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="pill"><i class="dot" aria-hidden="true"></i> {{ home.hero_eyebrow | escape }}</span>
+          <h1 class="hero-title" id="hero-title"><span class="hero-title-lead">{{ home.hero_title | escape }}</span> <span class="accent">{{ home.hero_title_accent | escape }}</span></h1>
+          <div class="hero-en">{{ home.hero_subtitle | escape }}</div>
+          <p class="hero-intro">{{ hero_intro | default: page.t.overview_fallback | escape | newline_to_br }}</p>
+          <div class="hero-meta">{% for keyword in home.hero_keywords %}<span>{{ keyword | escape }}</span>{% endfor %}</div>
+        </div>
+        <div class="hero-visual">
+          {% if hero_url != '' %}
+            <div class="image-placeholder has-image"><img src="{{ hero_url | escape }}" alt="{{ home.hero_image_alt | default: '' | escape }}" fetchpriority="high"></div>
+          {% else %}
+            <div class="image-placeholder">
+              <div class="placeholder-content">
+                <svg class="placeholder-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="3"/><circle cx="18" cy="20" r="4"/><path d="M9 34l11-10 8 7 7-6 5 5"/></svg>
+                <b>{{ page.t.hero_image | escape }}</b><small>{{ page.t.image_fallback | escape }}</small>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    {% include home-person.html %}
+    {% include home-research.html %}
+    {% include home-activity-gallery.html %}
+  </main>
+
+  {% include footer.html anchor='contact' %}
+</body>
+</html>

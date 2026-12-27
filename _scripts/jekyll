@@ -1,0 +1,191 @@
+#!/usr/bin/env ruby
+
+require "jekyll"
+require "csv"
+require "open3"
+require "set"
+require "uri"
+require "yaml"
+require_relative "bilingual"
+
+# Jekyll 3 accepts --baseurl but no longer accepts --url.
+Jekyll::Hooks.register :site, :after_init do |site|
+  origin = ENV["PAGES_ORIGIN"].to_s.strip
+  site.config["url"] = origin unless origin.empty?
+end
+
+IMAGE_FILENAME = /\A[a-zA-Z0-9_-]+\.(?:avif|gif|jpe?g|png|webp)\z/i
+OUTCOME_IMAGE_DIRECTORY = "/assets/images/outcomes/".freeze
+OUTCOME_IMAGE_EXTENSIONS = %w[.avif .gif .jpeg .jpg .png .webp].freeze
+
+class FacultyAvatar < Jekyll::StaticFile
+  def destination_rel_dir
+    "assets/images/team"
+  end
+end
+
+# Normalize Excel CSV line endings before parsing quoted fields on Windows.
+def read_table(site, path)
+  content = File.binread(site.in_source_dir(path)).force_encoding("UTF-8")
+  CSV.parse(content.delete_prefix("\uFEFF").gsub("\r\n", "\n"), headers: true)
+end
+
+def read_outcomes(site, filename, type)
+  relative_path = "achievement/#{filename}.csv"
+  read_table(site, relative_path).filter_map do |row|
+    fields = row.to_h.transform_values { |value| value&.strip }
+    fields.reject! { |_key, value| value.nil? || value.empty? }
+    next if fields.empty?
+
+    fields["type"] = type
+    %w[authors authors_en inventors inventors_en keywords keywords_en].each do |key|
+      fields[key] = fields[key].split("|").map(&:strip).reject(&:empty?) if fields.key?(key)
+    end
+    %w[year month].each do |key|
+      fields[key] = Integer(fields[key], 10) if fields.key?(key)
+    end
+    if fields.key?("example")
+      fields["example"] = { "true" => true, "false" => false }.fetch(fields["example"].downcase)
+    end
+    fields
+  end
+rescue CSV::MalformedCSVError, ArgumentError, KeyError => error
+  raise ArgumentError, "#{relative_path}: #{error.message}"
+end
+
+def read_code_projects(site)
+  path = "achievement/open-source-code.csv"
+  projects = read_table(site, path)
+  unless %w[name link].all? { |field| projects.headers.include?(field) }
+    raise ArgumentError, "#{path}: expected name and link columns"
+  end
+
+  projects.filter_map.with_index(2) do |row, line|
+    name = row["name"].to_s.strip
+    link = row["link"].to_s.strip
+    next if name.empty? && link.empty?
+
+    uri = URI.parse(link)
+    unless !name.empty? && uri.is_a?(URI::HTTP) && uri.host && !uri.userinfo
+      raise ArgumentError, "#{path} row #{line}: provide a project name and public HTTP(S) URL"
+    end
+    { "name" => name, "link" => link }
+  rescue URI::InvalidURIError
+    raise ArgumentError, "#{path} row #{line}: invalid project URL"
+  end
+end
+
+def outcome_image_url(file)
+  URI::DEFAULT_PARSER.escape(file.relative_path, /[^a-zA-Z0-9._~\/-]/)
+end
+
+def outcome_image_commit_time(site, file)
+  output, status = Open3.capture2(
+    "git", "--literal-pathspecs", "log", "-1", "--format=%ct", "--", file.relative_path.delete_prefix("/"),
+    chdir: site.source, err: File::NULL
+  )
+  Integer(output, 10) if status.success? && !output.empty?
+rescue Errno::ENOENT
+  nil
+end
+
+def read_outcome_showcase(site, data)
+  folder_files = site.static_files.select do |file|
+    file.relative_path.start_with?(OUTCOME_IMAGE_DIRECTORY) && file.write?
+  end
+  files_by_path = folder_files.to_h { |file| [file.relative_path, file] }
+  seen = Set.new
+
+  priority = Array(data["outcome_showcase"]).filter_map do |record|
+    next unless record.is_a?(Hash) && record["image"].is_a?(String)
+
+    path = record["image"].strip
+    file = files_by_path[path] || files_by_path[URI::DEFAULT_PARSER.unescape(path)]
+    next if path.start_with?(OUTCOME_IMAGE_DIRECTORY) && !file
+
+    image = file ? outcome_image_url(file) : path
+    next unless seen.add?(image)
+
+    slide = record.merge("image" => image)
+    slide["alt"] = data.fetch("media_labels", {}).fetch(file.name, file.basename) if file && !slide.key?("alt")
+    slide
+  end
+
+  automatic = folder_files.select do |file|
+    file.relative_path == OUTCOME_IMAGE_DIRECTORY + file.name &&
+      OUTCOME_IMAGE_EXTENSIONS.include?(file.extname.downcase) && !seen.include?(outcome_image_url(file))
+  end.sort_by do |file|
+    # A fresh GitHub checkout does not preserve the original modification times.
+    commit_time = outcome_image_commit_time(site, file) if ENV["GITHUB_ACTIONS"] == "true"
+    [-(commit_time || file.modified_time.to_f), file.name]
+  end.map do |file|
+    { "image" => outcome_image_url(file), "alt" => data.fetch("media_labels", {}).fetch(file.name, file.basename) }
+  end
+
+  priority + automatic
+end
+
+Jekyll::Hooks.register :site, :post_read do |site|
+  site.data["publications"] = read_outcomes(site, "journal-articles", "journal") +
+                              read_outcomes(site, "conference-papers", "conference")
+  site.data["patents"] = read_outcomes(site, "patents", "patent")
+  site.data["competitions"] = read_outcomes(site, "competitions", "competition")
+  site.data["open_source_code"] = read_code_projects(site)
+  site.static_files.reject! { |file| file.relative_path.match?(%r{\A/?achievement/[^/]+\.csv\z}) }
+end
+
+Jekyll::Hooks.register :site, :post_read do |site|
+  people = site.data.fetch("faculty", {}).map do |member, record|
+    profile = record.dup
+    avatar = profile["avatar"]
+    unless avatar.nil? || avatar == ""
+      unless avatar.is_a?(String) && avatar.match?(IMAGE_FILENAME) &&
+             File.file?(site.in_source_dir("_data", "faculty", avatar))
+        raise ArgumentError, "_data/faculty/#{member}.yml: avatar must name an existing image in the same directory"
+      end
+
+      image = FacultyAvatar.new(site, site.source, "_data/faculty", avatar)
+      site.static_files << image
+      profile["avatar"] = "/#{image.destination_rel_dir}/#{avatar}"
+    end
+    profile
+  end
+  alumni = []
+
+  Dir.glob(site.in_source_dir("members", "*", "profile.yml")).sort.each do |path|
+    member = File.basename(File.dirname(path))
+    relative_path = "members/#{member}/profile.yml"
+    profile = YAML.safe_load_file(path)
+    unless member.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/) &&
+           profile.is_a?(Hash) && %w[name name_en].any? { |key| profile[key].is_a?(String) && !profile[key].strip.empty? }
+      raise ArgumentError, "#{relative_path}: expected a lowercase member ID and a nonempty name"
+    end
+
+    %w[avatar card_background].each do |field|
+      image = profile[field]
+      next if image.nil? || image == ""
+
+      unless image.is_a?(String) && image.match?(IMAGE_FILENAME) &&
+             File.file?(File.join(File.dirname(path), image))
+        raise ArgumentError, "#{relative_path}: #{field} must name an existing image in the same directory"
+      end
+      profile[field] = "/members/#{member}/#{image}"
+    end
+
+    destination = profile["destination"]
+    profile.delete("destination") if destination.is_a?(String) && destination.strip.casecmp?("none")
+
+    case profile["graduated"]
+    when false then people << profile
+    when true then alumni << profile
+    else raise ArgumentError, "#{relative_path}: graduated must be a YAML boolean (true or false)"
+    end
+  end
+
+  site.data["people"] = people
+  site.data["alumni"] = alumni
+  Bilingual.build(site)
+  site.static_files.reject! { |file| file.relative_path.match?(%r{\A/?members/[^/]+/profile\.yml\z}) }
+end
+
+load Gem.bin_path("jekyll", "jekyll")

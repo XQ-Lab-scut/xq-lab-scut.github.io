@@ -1,0 +1,57 @@
+{% assign projects = site.data[page.locale].projects %}
+{% unless site.data[page.locale].site.show_examples %}{% assign projects = projects | where_exp: 'item', 'item.example != true' %}{% endunless %}
+{% include sort-projects.html %}
+<section class="section" id="projects" aria-labelledby="projectsTitle">
+  <div class="container">
+    <div class="section-head">
+      <div><h2 id="projectsTitle">{{ page.t.research_projects | escape }}</h2></div>
+    </div>
+    <div class="project-grid" id="projectGrid">
+      {% for project in projects %}
+        {% assign start = project.start | default: '' %}
+        {% assign end = project.end | default: '' %}
+        {% capture start_label %}{% include project-date.html value=start %}{% endcapture %}
+        {% capture end_label %}{% include project-date.html value=end %}{% endcapture %}
+        {% capture image_url %}{% include href.html value=project.image %}{% endcapture %}
+        <article class="project-card">
+          <div class="project-upper">
+            {% if image_url != '' %}
+              <div class="project-image"><img src="{{ image_url | escape }}" alt="{{ project.image_alt | default: '' | escape }}" loading="lazy"></div>
+            {% endif %}
+            <div>
+              {% if project.example == true %}<span class="example-label">{{ page.t.sample_entry | escape }}</span>{% endif %}
+              {% if start != '' or end != '' %}
+                <div class="project-topline">
+                  {% if start != '' and end != '' %}<span class="date">{{ start_label | strip | escape }} – {{ end_label | strip | escape }}</span>
+                  {% elsif start != '' %}<span class="date">{{ page.t.from | escape }} {{ start_label | strip | escape }}</span>
+                  {% elsif end != '' %}<span class="date">{{ page.t.until | escape }} {{ end_label | strip | escape }}</span>{% endif %}
+                </div>
+              {% endif %}
+              <h3>{{ project.name | default: page.t.project_missing | escape }}</h3>
+              {% if project.description and project.description != '' %}<p>{{ project.description | escape | newline_to_br }}</p>{% endif %}
+            </div>
+          </div>
+          {% assign funding = project.funding | default: '' %}
+          {% assign direction = project.direction | default: '' %}
+          {% assign lead = project.lead | default: '' %}
+          {% if funding != '' or direction != '' or lead != '' %}
+            <dl class="project-meta">
+              {% if funding != '' %}<div><dt>{{ page.t.funding | escape }}</dt><dd>{{ funding | escape }}</dd></div>{% endif %}
+              {% if direction != '' %}<div><dt>{{ page.t.research_area | escape }}</dt><dd>{{ direction | escape }}</dd></div>{% endif %}
+              {% if lead != '' %}<div><dt>{{ page.t.lead | escape }}</dt><dd>{{ lead | escape }}</dd></div>{% endif %}
+            </dl>
+          {% endif %}
+          {% capture project_links %}
+            {% for link in project.links %}
+              {% capture project_url %}{% include href.html value=link.url %}{% endcapture %}
+              {% if project_url != '' %}<li><a {% include link-attributes.html url=project_url %}>{{ link.label | default: page.t.detail | escape }}</a></li>{% endif %}
+            {% endfor %}
+          {% endcapture %}
+          {% assign project_links = project_links | strip %}
+          {% if project_links != '' %}<ul class="record-links">{{ project_links }}</ul>{% endif %}
+        </article>
+      {% endfor %}
+    </div>
+    {% if projects.size == 0 %}<p class="empty-state">{{ page.t.no_projects | escape }}</p>{% endif %}
+  </div>
+</section>

@@ -1,0 +1,98 @@
+name: "探索未知实验室"
+name_en: "X-Quest Lab"
+short_name: ""
+description: "探索未知实验室聚焦具身人工智能、机器人自主控制、灵巧操作与先进制造，推动多学科交叉融合与机器人技术创新。"
+description_en: "X-Quest Lab at South China University of Technology studies embodied AI, autonomous robot control, dexterous manipulation, and advanced manufacturing."
+logo: "/assets/images/logo/XQ_主题色_矢量.svg"
+show_examples: false
+homepage:
+  hero_eyebrow: "PERCEPTION · ACTION · INTELLIGENCE"
+  hero_title: "以交叉创新"
+  hero_title_en: "Advancing Embodied AI"
+  hero_title_accent: "探索具身智能未来"
+  hero_title_accent_en: "Across Disciplines"
+  hero_subtitle: "EMBODIED AI & ROBOT LEARNING"
+  hero_intro: "聚焦具身人工智能、机器人自主控制、灵巧操作与先进制造，推动多学科交叉融合与机器人技术创新。我们致力于推动机器人从传统的程序化自动控制向具有感知、认知、学习和自主操作能力的智能系统演进，促进具身智能算法、机器人本体技术与实际产业应用的深度融合。"
+  hero_intro_en: "We study how robots perceive their surroundings, learn new skills, and act autonomously. Our research brings together embodied AI, robot control, dexterous manipulation, and advanced manufacturing. We combine learning algorithms with robot hardware to help robots adapt to real industrial tasks beyond fixed sequences of programmed actions."
+  hero_keywords: ["Embodied Intelligence", "Robotics", "Machine Learning", "Additive Manufacturing"]
+  hero_image: "/assets/images/homepage-robotics.png"
+  hero_image_alt: "实验室成员围绕人形机器人进行调试的插画"
+  hero_image_alt_en: "Illustration of lab members adjusting a humanoid robot."
+team:
+  cover: "/assets/images/team/20260910.jpg"
+  cover_alt: "实验室团队成员在室内合影"
+  cover_alt_en: "X-Quest Lab members posing for a group photo indoors."
+contact:
+  person: ""
+  email: ""
+  join_email: ""
+  industry_email: ""
+  affiliation: ""
+  address: |-
+    广州市番禺区兴业大道东777号
+    华南理工大学广州国际校区D1 吴贤铭智能工程学院
+  address_en: |-
+    Shien-Ming Wu School of Intelligent Engineering, Building D1
+    Guangzhou International Campus, South China University of Technology
+    777 Xingye Avenue East, Panyu District
+    Guangzhou, Guangdong 511442, China
+  website: ""
+  map_url: ""
+  visit_note: ""
+  friendly_links:
+    - label: "华南理工大学"
+      label_en: "South China University of Technology"
+      url: "https://www.scut.edu.cn/new/"
+      url_en: "https://www.scut.edu.cn/en/"
+    - label: "广州国际校区"
+      label_en: "Guangzhou International Campus"
+      url: "https://www2.scut.edu.cn/gzic/"
+      url_en: "https://www2.scut.edu.cn/gzic_en/"
+    - label: "吴贤铭智能工程学院"
+      label_en: "Shien-Ming Wu School of Intelligent Engineering"
+      url: "https://www2.scut.edu.cn/wusie/"
+      url_en: "https://www2.scut.edu.cn/wusie_en/"
+    - label: "陈小奇教授主页"
+      label_en: "Professor Xiaoqi Chen’s Profile"
+      url: "https://www2.scut.edu.cn/wusie/2022/0926/c25374a481993/page.htm"
+      url_en: "https://www2.scut.edu.cn/wusie_en/2022/0926/c25923a490116/page.htm"
+main_navigation:
+  - label: "research"
+    path: "/research/"
+    sections:
+      - label: "directions"
+        anchor: "directions"
+      - label: "projects"
+        anchor: "projects"
+  - label: "facilities"
+    path: "/facilities/"
+    sections:
+      - label: "platforms"
+        anchor: "platforms"
+      - label: "equipment"
+        anchor: "equipment"
+      - label: "partners"
+        anchor: "partners"
+  - label: "publications"
+    path: "/publications/"
+    sections:
+      - label: "overview"
+        anchor: "overview"
+      - label: "journal_articles"
+        anchor: "journal-articles"
+      - label: "conference_papers"
+        anchor: "conference-papers"
+      - label: "granted_patents"
+        anchor: "granted-patents"
+      - label: "competition_awards"
+        anchor: "competition-awards"
+      - label: "showcase"
+        anchor: "showcase"
+      - label: "open_source_code"
+        anchor: "open-source-code"
+  - label: "people"
+    path: "/people/"
+  - label: "news"
+    path: "/news/"
+  - label: "contact"
+    path: "/contact/"

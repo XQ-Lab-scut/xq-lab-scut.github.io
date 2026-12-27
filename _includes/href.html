@@ -1,0 +1,14 @@
+{%- assign href_value = include.value | default: '' | strip -%}
+{%- assign href_first = href_value | slice: 0, 1 -%}
+{%- assign href_two = href_value | slice: 0, 2 -%}
+{%- assign href_https = href_value | slice: 0, 8 -%}
+{%- assign href_http = href_value | slice: 0, 7 -%}
+{%- if href_https == 'https://' or href_http == 'http://' -%}
+  {{- href_value -}}
+{%- elsif href_first == '/' and href_two != '//' -%}
+   {%- assign root_part = href_value | split: '/' | slice: 1 | first -%}
+  {%- unless root_part == 'assets' or root_part == 'members' -%}
+    {%- assign href_value = href_value | prepend: page.prefix -%}
+  {%- endunless -%}
+  {{- href_value | relative_url -}}
+{%- endif -%}

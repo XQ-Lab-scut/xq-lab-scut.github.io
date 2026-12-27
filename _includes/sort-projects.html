@@ -1,0 +1,4 @@
+{% assign dated_projects = projects | where_exp: 'item', 'item.start != nil' | where_exp: 'item', 'item.start != ""' | sort: 'start' | reverse %}
+{% assign undated_projects = projects | where_exp: 'item', 'item.start == nil' %}
+{% assign blank_projects = projects | where_exp: 'item', 'item.start == ""' %}
+{% assign projects = dated_projects | concat: undated_projects | concat: blank_projects %}

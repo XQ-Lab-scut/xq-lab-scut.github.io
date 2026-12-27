@@ -1,0 +1,31 @@
+{% capture showcase_slides %}
+  {% for item in include.records %}
+    {% capture image_url %}{% include href.html value=item.image %}{% endcapture %}
+    {% if image_url != '' %}
+      <figure class="outcomes-showcase-slide">
+        <img src="{{ image_url | escape }}" alt="{{ item.alt | default: '' | escape }}" loading="lazy" decoding="async">
+        {% if item.caption and item.caption != '' %}<figcaption>{{ item.caption | escape }}</figcaption>{% endif %}
+      </figure>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% assign showcase_slides = showcase_slides | strip %}
+
+<section class="outcomes-showcase" id="showcase" aria-labelledby="outcomes-showcase-title">
+  <div class="outcomes-section-heading"><h2 id="outcomes-showcase-title">{{ page.t.showcase | escape }}</h2></div>
+  {% if showcase_slides != '' %}
+    <div data-outcomes-showcase>
+      <div class="outcomes-showcase-slides" id="outcomes-showcase-slides">
+        {{ showcase_slides }}
+      </div>
+      <div class="outcomes-showcase-controls" role="group" aria-label="{{ page.t.slideshow | escape }}" hidden>
+        <button type="button" data-showcase-previous aria-controls="outcomes-showcase-slides">{{ page.t.previous_group | escape }}</button>
+        <span data-showcase-position></span>
+        <button type="button" data-showcase-next aria-controls="outcomes-showcase-slides">{{ page.t.next_group | escape }}</button>
+        <button type="button" data-showcase-playback data-play="{{ page.t.play | escape }}" data-pause="{{ page.t.pause | escape }}" aria-controls="outcomes-showcase-slides">{{ page.t.pause | escape }}</button>
+      </div>
+    </div>
+  {% else %}
+    <p class="outcomes-empty">{{ page.t.no_highlights | escape }}</p>
+  {% endif %}
+</section>

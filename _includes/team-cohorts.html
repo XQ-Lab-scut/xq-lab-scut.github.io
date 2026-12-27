@@ -1,0 +1,19 @@
+{% if include.records.size > 0 %}
+{% assign cohorts = include.records | group_by_exp: 'member', "member.entry_year | default: '' | strip" | sort: 'name' | reverse %}
+<section class="team-section" id="{{ include.id }}" aria-labelledby="{{ include.id }}-title">
+  <div class="section-heading"><h2 id="{{ include.id }}-title">{{ include.title }}</h2></div>
+  {% for cohort in cohorts %}
+    <div class="cohort" aria-labelledby="{{ include.id }}-cohort-{{ forloop.index }}">
+      <div class="cohort-heading">
+        <h3 id="{{ include.id }}-cohort-{{ forloop.index }}">{% if cohort.name != '' %}{{ include.year_prefix }}{{ cohort.name | escape }}{{ include.year_suffix }}{% else %}{{ include.missing_year }}{% endif %}</h3>
+      </div>
+      <div class="member-grid">
+        {% assign domestic = cohort.items | where_exp: 'member', 'member.international != true' %}
+        {% assign international = cohort.items | where: 'international', true %}
+        {% assign cohort_members = domestic | concat: international %}
+        {% for member in cohort_members %}{% include team-member-card.html record=member heading='h4' status=include.status group=include.id %}{% endfor %}
+      </div>
+    </div>
+  {% endfor %}
+</section>
+{% endif %}

@@ -1,0 +1,46 @@
+lang: en
+url: ""
+baseurl: ""
+markdown: kramdown
+theme: null
+
+# For a standalone index.html, leave page layouts opt-in.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - docs/
+  - vendor/
+  # 设计稿和旧版素材保留在原目录。重新使用时从此列表移除对应路径。
+  - "assets/images/logo/X-Quest Lab 极简科技名片.png"
+  - "assets/images/logo/XQ_规范优化_深底.png"
+  - "assets/images/logo/XQ_规范优化_矢量.svg"
+  - "assets/images/logo/XQ_规范优化_透明.png"
+  - "assets/images/logo/XQ_规范建图_辅助线.svg"
+  - "assets/images/logo/xq.png"
+  - "assets/images/logo/黑色logo.png"
+  - "assets/images/logo/黑色探索实验室T恤设计板.png"
+  - "assets/images/reference/诺奖cxq.png"
+  - "assets/images/reference/金cxq.png"
+  - "assets/images/research/advanced-materials-manufacturing-line-art-square.jpg"
+  - "assets/images/research/advanced-materials-manufacturing-line-art.jpg"
+  - "assets/images/research/advanced-materials-manufacturing.jpg"
+  - "assets/images/research/embodied-robot-learning-line-art-square.jpg"
+  - "assets/images/research/embodied-robot-learning-line-art.jpg"
+  - "assets/images/research/embodied-robot-learning.jpg"
+  - "assets/images/research/robot-manipulation-control-line-art-square.jpg"
+  - "assets/images/research/robot-manipulation-control-line-art.jpg"
+  - "assets/images/research/robot-manipulation-control.jpg"
+  - "assets/images/research/robotic-systems-applications-line-art-square.jpg"
+  - "assets/images/research/robotic-systems-applications-line-art.jpg"
+  - "assets/images/research/robotic-systems-applications.jpg"
+  - "assets/images/research/先进材料与增材制造.png"
+  - "assets/images/research/具身智能与机器人学习.png"
+  - "assets/images/research/工业机器人与智能制造.png"
+  - "assets/images/research/智能医疗与康复机器人.png"
+  - "assets/images/research/机器人本体与机构设计.png"
+  - "assets/images/research/机器人运动控制与灵巧操作.png"
+
+# Preserve standalone HTML and its own local references when using Pages plugins.
+relative_links:
+  enabled: false

@@ -1,0 +1,128 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(247, 248, 247, .9);
+  border-bottom: 1px solid rgba(212, 224, 223, .8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #19232b;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+  line-height: 1.75;
+}
+
+.site-header-inner {
+  width: min(calc(100% - 64px), 1180px);
+  min-height: 78px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.site-header a { text-decoration: none; }
+.site-header :is(a, button):focus-visible { outline: 3px solid #e2a06a; outline-offset: 3px; }
+.site-header .brand { display: flex; align-items: center; gap: 12px; min-width: max-content; color: inherit; }
+.site-header :is(.brand-logo, .brand-icon) { flex: none; width: 52px; height: 52px; }
+.site-header .brand-logo { display: block; object-fit: contain; }
+.site-header .brand-icon { display: grid; place-items: center; border-radius: 11px; background: #19232b; color: white; font-size: 16px; font-weight: 800; letter-spacing: -.06em; }
+.site-header .brand-text { min-width: 0; overflow-wrap: anywhere; }
+.site-header .brand-main { display: block; font-size: 20px; line-height: 1.15; font-weight: 800; letter-spacing: -.02em; }
+.site-header .nav-links { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 2vw, 28px); margin-left: auto; }
+.site-header .nav-links a { white-space: nowrap; font-size: 15px; font-weight: 700; color: #5d6b73; transition: color .15s; }
+.site-header .nav-links a:hover,
+.site-header .nav-links a[aria-current="page"],
+.site-header .nav-links .nav-contact { color: var(--primary, #27539b); }
+.site-header .nav-links .nav-contact { margin-left: 10px; font-size: 16px; }
+.site-header .language-switch {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  flex: none;
+  padding: 5px 11px;
+  border: 1px solid #ccd8e9;
+  border-radius: 20px;
+  color: var(--primary, #27539b);
+  background: #fff;
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.site-header .language-switch:hover { background: #eaf1fc; border-color: currentColor; }
+.site-header .nav-item { display: contents; }
+.site-header .nav-submenu { display: none; }
+.site-header .mobile-toggle { display: none; flex: none; margin-left: auto; padding: 6px; border: 1px solid #e4e9e8; border-radius: 8px; background: white; color: inherit; cursor: pointer; }
+.skip-link:focus { z-index: 40; }
+
+@media (width > 900px) {
+  .site-header .nav-item { position: relative; display: flex; align-items: center; min-height: 78px; }
+  .site-header .nav-main[aria-expanded="true"] { color: var(--primary, #27539b); }
+  .site-header .nav-submenu {
+    position: absolute;
+    top: calc(100% - 5px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    min-width: 180px;
+    max-height: calc(100dvh - 90px);
+    overflow-y: auto;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: #fff;
+    border: 1px solid #e1e7f0;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(23, 57, 110, .14);
+  }
+  .site-header .nav-item:last-child .nav-submenu { left: auto; right: 0; transform: none; }
+  .site-header .nav-main[aria-expanded="true"] + .nav-submenu,
+  .site-header:not([data-menu-ready]) .nav-item:is(:hover, :focus-within) .nav-submenu { display: block; }
+  .site-header .nav-submenu a { display: block; padding: 9px 15px; text-align: center; border-radius: 7px; font-size: 14px; font-weight: 600; }
+  .site-header .nav-submenu a:is(:hover, :focus-visible) { color: var(--primary, #27539b); background: #eef3fa; outline-offset: -2px; }
+}
+
+@media (width > 900px) and (hover: hover) and (pointer: fine) {
+  .site-header .nav-main:hover { transform: scale(1.08); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header .nav-main { transition: color .15s, transform .18s ease-out; }
+  }
+}
+
+@media (max-width: 1050px) {
+  .site-header-inner { gap: 15px; }
+  .site-header .brand { min-width: 195px; }
+  .site-header .nav-links { gap: 19px; }
+  .site-header .nav-links .nav-contact { margin-left: 0; }
+}
+
+@media (max-width: 900px) {
+  .site-header-inner { width: calc(100% - 32px); min-height: 67px; flex-wrap: wrap; gap: 0 10px; }
+  .site-header .language-switch { margin-left: auto; }
+  .site-header .mobile-toggle { margin-left: 0; }
+  .site-header .nav-links { order: 1; }
+  .site-header .brand { min-width: 0; max-width: 100%; }
+  .site-header .nav-links { flex: 0 0 100%; align-items: stretch; flex-direction: column; gap: 0; margin-left: 0; padding-block: 6px 18px; }
+  .site-header .nav-links a { padding: 10px 8px; }
+  .site-header[data-menu-ready] .mobile-toggle { display: inline-flex; align-items: center; justify-content: center; }
+  .site-header[data-menu-ready] .brand { max-width: calc(100% - 54px); }
+  .site-header[data-menu-ready] .nav-links { position: absolute; inset: 100% 0 auto; display: none; padding-inline: 19px; background: #f8fbf9; border-bottom: 1px solid #e4e9e8; box-shadow: 0 20px 22px rgba(0, 0, 0, .05); }
+  .site-header[data-menu-ready] .nav-links.open { display: flex; max-height: calc(100dvh - 68px); overflow-y: auto; }
+  .site-header .nav-submenu { display: flex; flex-wrap: wrap; gap: 0 12px; list-style: none; margin: 0 8px 6px; padding: 0 0 0 12px; border-left: 2px solid #dce4f0; }
+  .site-header .nav-submenu a { display: block; padding: 6px 0; font-size: 14px; font-weight: 500; color: var(--primary, #27539b); }
+}
+
+@media (max-width: 420px) {
+  .site-header-inner { width: calc(100% - 20px); gap: 0 6px; }
+  .site-header .brand { gap: 6px; }
+  .site-header .brand-main { font-size: clamp(14px, 4.25vw, 17px); }
+  .site-header :is(.brand-logo, .brand-icon) { width: 36px; height: 36px; }
+  .site-header .language-switch { padding: 4px 8px; font-size: 13px; }
+  .site-header .language-switch svg { display: none; }
+}
+
+@media print {
+  .site-header .language-switch { display: none; }
+  .site-header { position: static; }
+  .site-header .nav-links, .site-header .mobile-toggle { display: none !important; }
+}

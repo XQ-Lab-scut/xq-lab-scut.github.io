@@ -1,0 +1,33 @@
+graduated: false
+name: "陈小奇"
+name_en: "Xiaoqi Chen"
+group: "faculty"
+degree: "博士"
+role: "教授 · 博士生导师"
+role_en: "Professor and PhD Supervisor"
+bio: |-
+  吴贤铭智能工程学院院长、教育部“人因智能与装备系统国际合作联合实验室”主任；新西兰皇家科学院院士、新西兰工程院院士、国际制造工程师学会会士、美国机械工程师学会会士。
+
+  1984年毕业于华南理工大学机械工程系；获英国文化协会中-英技术合作奖，1986、1989年分获布鲁内尔大学材料科学硕士、利物浦大学机器人自动化博士。历任新加坡制造技术研究所资深科学家/技术经理、坎特伯雷大学教授及机械电子学科奠基主任、斯威本大学未来制造技术研究院副院长、澳研究理事会相关训练中心项目负责人。
+
+  在先进材料加工领域，获“新加坡国家科技奖”。在辅助机器人和自主机器人领域，研制了基于人工肌肉按需助力的康复装置，获“新西兰创新机构高科技启动优异奖”；研制了大结构检测无栓线攀墙机器人和森林砍伐移动机器人技术，获“新西兰科学与创新部创业奖”、“新西兰林业科学奖”。发表论文400余篇、专著4部，专题报告及国际会议主旨演讲100余次。
+bio_en: |-
+  Xiaoqi Chen is Dean of the Shien-Ming Wu School of Intelligent Engineering at South China University of Technology and Director of the Ministry of Education’s International Joint Research Laboratory for Human Centric Intelligence and Equipment Systems. He is a Fellow of the Royal Society of New Zealand, Engineering New Zealand, SME, and ASME.
+
+  Professor Chen graduated in mechanical engineering from South China University of Technology in 1984. With support from the British Council, he earned an MSc in materials science from Brunel University in 1986 and a PhD in robotics from the University of Liverpool in 1989. He served as a senior scientist and technical manager at the Singapore Institute of Manufacturing Technology, professor and founding director of mechatronics engineering at the University of Canterbury, and professor at Swinburne University of Technology. He also led a training center project funded by the Australian Research Council.
+
+  His team received the Singapore National Technology Award for work in advanced materials processing. The team developed rehabilitation devices powered by artificial muscles that assist users as needed, untethered climbing robots for inspecting large structures, and mobile robots for forestry. This work received New Zealand awards for technology start-ups, entrepreneurship, and forest science. Professor Chen has published more than 400 papers and four books and has given over 100 invited talks and conference keynotes.
+interests: ["智能制造", "智能机器人", "智能医学诊断及装置"]
+interests_en: ["Intelligent manufacturing", "Intelligent robotics", "Intelligent medical diagnostics and devices"]
+email: "xqc@scut.edu.cn"
+avatar: "chen-xiaoqi.png"
+avatar_alt: "陈小奇教授肖像"
+avatar_alt_en: "Portrait of Professor Xiaoqi Chen"
+homepage_featured: true
+homepage_role: "教授 · 博士生导师"
+homepage_role_en: "PhD Supervisor"
+homepage_bio: "吴贤铭智能工程学院院长、教育部“人因智能与装备系统国际合作联合实验室”主任；新西兰皇家科学院院士、新西兰工程院院士、国际制造工程师学会会士、美国机械工程师学会会士。"
+homepage_bio_en: "Xiaoqi Chen is Dean of the Shien-Ming Wu School of Intelligent Engineering at South China University of Technology and Director of the Ministry of Education’s International Joint Research Laboratory for Human Centric Intelligence and Equipment Systems."
+homepage_credentials: "Professor, F.RSNZ, F.EngNZ, F.SME, F.ASME"
+graduation_year: null
+destination: "none"

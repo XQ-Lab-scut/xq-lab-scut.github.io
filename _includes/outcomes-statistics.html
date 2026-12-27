@@ -1,0 +1,26 @@
+{% assign statistics_records = include.official %}
+{% assign statistics_are_examples = false %}
+{% if statistics_records.size == 0 and include.visible.size > 0 %}
+  {% assign statistics_records = include.visible %}
+  {% assign statistics_are_examples = true %}
+{% endif %}
+{% assign journal_count = statistics_records | where: 'type', 'journal' | size %}
+{% assign conference_count = statistics_records | where: 'type', 'conference' | size %}
+{% assign patent_count = statistics_records | where: 'type', 'patent' | size %}
+{% assign competition_count = statistics_records | where: 'type', 'competition' | size %}
+{% assign unclassified_count = statistics_records.size | minus: journal_count | minus: conference_count | minus: patent_count | minus: competition_count %}
+
+<section class="outcomes-statistics" id="overview" aria-labelledby="outcomes-statistics-title">
+  <div class="outcomes-section-heading">
+    <h2 id="outcomes-statistics-title">{{ page.t.overview | escape }}</h2>
+    {% if statistics_are_examples %}<span class="outcomes-statistics-scope">{{ page.t.sample_statistics | escape }}</span>{% endif %}
+  </div>
+  <dl class="outcomes-metrics">
+    <div class="outcomes-metric-total"><dt>{{ page.t.total_records | escape }}</dt><dd>{{ statistics_records.size }}</dd></div>
+    <div><dt>{{ page.t.journal_articles | escape }}</dt><dd>{{ journal_count }}</dd></div>
+    <div><dt>{{ page.t.conference_papers | escape }}</dt><dd>{{ conference_count }}</dd></div>
+    <div><dt>{{ page.t.granted_patents | escape }}</dt><dd>{{ patent_count }}</dd></div>
+    <div><dt>{{ page.t.competition_awards | escape }}</dt><dd>{{ competition_count }}</dd></div>
+  </dl>
+  {% if unclassified_count > 0 %}<p class="outcomes-statistics-note">{{ page.t.unclassified | escape }} {{ unclassified_count }}</p>{% endif %}
+</section>

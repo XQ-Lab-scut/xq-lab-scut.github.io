@@ -1,0 +1,43 @@
+{% assign header_lab = site.data[page.locale].site %}
+{% assign header_name = header_lab.short_name | default: header_lab.name | default: 'X-Quest Lab' %}
+{% capture header_logo %}{% include href.html value=header_lab.logo %}{% endcapture %}
+<header class="site-header" tabindex="-1">
+  <div class="site-header-inner">
+    <a class="brand" href="{{ '/' | prepend: page.prefix | relative_url }}" aria-label="{{ page.t.return_home | escape }}">
+      {% if header_logo != '' %}<img class="brand-logo" src="{{ header_logo | escape }}" alt="" width="52" height="52">
+      {% else %}<span class="brand-icon" aria-hidden="true">EI.</span>{% endif %}
+      <span class="brand-text">
+        <strong class="brand-main">{{ header_name | escape }}</strong>
+      </span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="{{ page.t.main_navigation | escape }}">
+      {% for item in header_lab.main_navigation %}
+        {% capture header_link %}{% if page.route == '/' and item.home_anchor and item.home_anchor != '' %}{{ item.home_anchor }}{% else %}{% include href.html value=item.path %}{% endif %}{% endcapture %}
+        {% if header_link != '' and item.label %}
+          <div class="nav-item">
+            <a class="nav-main{% if item.path == '/contact/' %} nav-contact{% endif %}" {% include link-attributes.html url=header_link %}{% if page.route == item.path %} aria-current="page"{% endif %}>{{ item.label | escape }}</a>
+            {% if item.sections.size > 0 %}
+              <ul class="nav-submenu" id="nav-submenu-{{ forloop.index }}" aria-label="{{ item.label | escape }}">
+                {% for section in item.sections %}
+                  {% assign section_path = section.path | default: item.path %}
+                  {% capture section_url %}{% include href.html value=section_path %}{% endcapture %}
+                  {% if section_url != '' and section.label and section.anchor %}
+                    <li><a href="{{ section_url | escape }}#{{ section.anchor | escape }}">{{ section.label | escape }}</a></li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </nav>
+    {% assign alternate_lang = 'zh-CN' %}{% if page.locale == 'zh' %}{% assign alternate_lang = 'en' %}{% endif %}
+    <a class="language-switch" href="{{ page.other_url | relative_url | escape }}" hreflang="{{ alternate_lang }}" aria-label="{{ page.t.switch_action | escape }}">
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></svg>
+      <span lang="{{ alternate_lang }}">{{ page.t.switch_label | escape }}</span>
+    </a>
+    <button type="button" class="mobile-toggle" data-open="{{ page.t.open_menu | escape }}" data-close="{{ page.t.close_menu | escape }}" id="menu-button" aria-label="{{ page.t.open_menu | escape }}" aria-expanded="false" aria-controls="nav-links">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>

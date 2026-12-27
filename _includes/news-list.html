@@ -1,0 +1,31 @@
+{% assign records = site.data[page.locale].news | sort_natural: 'date' | reverse %}
+{% unless site.data[page.locale].site.show_examples %}{% assign records = records | where_exp: 'record', 'record.example != true' %}{% endunless %}
+{% assign heading = include.heading | default: 'h2' %}
+{% assign limit = include.limit | default: records.size %}
+{% if records and records.size > 0 %}
+<ul class="record-list news-cards">
+  {% for record in records limit: limit %}
+    {% capture news_url %}{% include href.html value=record.link %}{% endcapture %}
+    {% capture cover_url %}{% include href.html value=record.image %}{% endcapture %}
+    {% assign title = record.title | default: page.t.title_missing %}
+    <li class="record news-card">
+      {% if cover_url != '' %}
+        <img class="news-cover" src="{{ cover_url | escape }}" alt="{{ record.image_alt | default: '' | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
+      {% endif %}
+      <div class="news-body">
+        <div class="news-date">
+          {% if record.date and record.date != '' %}<time datetime="{{ record.date | escape }}">{{ record.date | date: page.t.date }}</time>{% endif %}
+          {% if news_url != '' and record.source_language == 'zh' and page.locale == 'en' %}<span> · {{ page.t.source_zh | escape }}</span>{% endif %}
+          {% include example-label.html record=record %}
+        </div>
+        <{{ heading }}>
+          {% if news_url != '' %}<a {% include link-attributes.html url=news_url %}>{{ title | escape }}</a>{% else %}{{ title | escape }}{% endif %}
+        </{{ heading }}>
+        {% if record.summary and record.summary != '' %}<p>{{ record.summary | escape | newline_to_br }}</p>{% endif %}
+      </div>
+    </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty-state">{{ page.t.no_news | escape }}</p>
+{% endif %}

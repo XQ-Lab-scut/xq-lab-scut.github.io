@@ -1,0 +1,54 @@
+{% assign partners = site.data[page.locale].partners %}
+{% unless site.data[page.locale].site.show_examples %}{% assign partners = partners | where_exp: 'item', 'item.example != true' %}{% endunless %}
+<section class="section" id="partners" aria-labelledby="partnersTitle">
+  <div class="container">
+    <div class="section-head"><div><h2 id="partnersTitle">{{ page.t.partners | escape }}</h2></div>{% assign example_partners = partners | where: 'example', true %}{% if example_partners.size > 0 %}<span class="section-example-note">{{ page.t.sample_partner | escape }}</span>{% endif %}</div>
+    {% assign speakers = site.data[page.locale].invited_speakers | sort: 'date' | reverse %}
+    {% if speakers.size > 0 %}
+      <h3 class="exchange-heading">{{ page.t.speakers | escape }}</h3>
+      <div class="speakers-grid">
+        {% for speaker in speakers %}
+          <article class="speaker-card">
+            <div class="speaker-front">
+              <header class="speaker-profile">
+                <img src="{{ speaker.photo | relative_url | escape }}" alt="{{ page.t.portrait | escape }} {{ speaker.name | escape }}" loading="lazy" decoding="async">
+                <h4>{{ speaker.name | escape }}</h4>
+                <p>{% if page.locale == 'zh' %}{{ speaker.affiliation | escape }}{{ speaker.position | escape }}{% else %}{{ speaker.position | escape }}{% if speaker.position != blank and speaker.affiliation != blank %}, {% endif %}{{ speaker.affiliation | escape }}{% endif %}</p>
+              </header>
+              <h5>{{ speaker.title | escape }}</h5>
+              <button type="button" hidden aria-label="{{ page.t.view_speaker | escape }} {{ speaker.name | escape }}" aria-controls="abstract-{{ forloop.index }}">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 0 1 14-3l2 3m0-5v5h-5M20 14a8 8 0 0 1-14 3l-2-3m0 5v-5h5"/></svg>
+                {{ page.t.view_abstract | escape }}
+              </button>
+            </div>
+            <div class="speaker-back">
+              <div class="speaker-back-header">
+                <strong>{{ page.t.abstract | escape }}</strong>
+                <button type="button" hidden aria-label="{{ page.t.back_profile | escape }} · {{ speaker.name | escape }}">{{ page.t.back_profile | escape }}</button>
+              </div>
+              <p id="abstract-{{ forloop.index }}" tabindex="0" role="region" aria-label="{{ page.t.speaker_abstract | escape }} {{ speaker.name | escape }}">{{ speaker.abstract | escape }}{% if speaker.translated_from == 'zh' and page.locale == 'en' %}<small>{{ page.t.translation_note | escape }}</small>{% endif %}</p>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+      <script defer src="{{ '/assets/js/speaker-cards.js' | relative_url }}"></script>
+    {% endif %}
+    <h3 class="exchange-heading">{{ page.t.partner_list | escape }}</h3>
+    {% if partners.size > 0 %}
+      <div class="partners-grid">
+        {% for partner in partners %}
+          {% capture logo_url %}{% include href.html value=partner.logo %}{% endcapture %}
+          {% capture partner_url %}{% include href.html value=partner.link %}{% endcapture %}
+          <article class="partner-card">
+            {% if logo_url != '' %}
+              <div class="partner-logo{% if partner.logo_dark_bg %} partner-logo--dark{% endif %}"><img src="{{ logo_url | escape }}" alt="{{ partner.logo_alt | default: '' | escape }}" loading="lazy"></div>
+            {% endif %}
+            <div class="partner-copy">
+              <h4>{% if partner_url != '' %}<a {% include link-attributes.html url=partner_url %}>{{ partner.name | default: page.t.partner_missing | escape }}</a>{% else %}{{ partner.name | default: page.t.partner_missing | escape }}{% endif %}</h4>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}<p class="empty-state">{{ page.t.no_partners | escape }}</p>{% endif %}
+  </div>
+</section>

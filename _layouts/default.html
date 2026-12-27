@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ page.lang | escape }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% assign lab = site.data[page.locale].site %}
+    {% assign lab_name = lab.name | default: 'X-Quest Lab' %}
+    {% assign description = page.description | default: lab.description %}
+    <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ lab_name | escape }}</title>
+    {% if description and description != '' %}<meta name="description" content="{{ description | strip_html | normalize_whitespace | escape }}">{% endif %}
+    {% if page.noindex or lab.show_examples %}<meta name="robots" content="noindex">{% endif %}
+    {% assign origin = site.url | default: '' %}
+    {% if origin != '' %}<link rel="canonical" href="{{ page.url | absolute_url | escape }}">{% endif %}
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+    {% if page.head_include %}{% include {{ page.head_include }} %}{% endif %}
+    <link rel="stylesheet" href="{{ '/assets/css/site-footer.css' | relative_url }}">
+    {% include header-assets.html %}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{{ page.t.skip_main | escape }}</a>
+    {% include header.html %}
+    <main id="main-content" class="container main-content" tabindex="-1">
+      {{ content }}
+    </main>
+    {% include footer.html %}
+  </body>
+</html>

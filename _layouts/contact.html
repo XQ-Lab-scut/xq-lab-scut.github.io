@@ -1,0 +1,63 @@
+---
+layout: default
+---
+{% assign contact = site.data[page.locale].site.contact %}
+{% assign person = contact.person | default: '' | strip %}
+{% assign email = contact.email | default: '' | strip %}
+{% assign join_email = contact.join_email | default: '' | strip %}
+{% assign industry_email = contact.industry_email | default: '' | strip %}
+{% assign affiliation = contact.affiliation | default: '' | strip %}
+{% assign address = contact.address | default: '' | strip %}
+{% assign visit_note = contact.visit_note | default: '' | strip %}
+{% capture website_url %}{% include href.html value=contact.website %}{% endcapture %}
+{% capture map_url %}{% include href.html value=contact.map_url %}{% endcapture %}
+{% assign join_email = join_email | default: email %}
+{% assign industry_email = industry_email | default: email %}
+<div class="contact-page">
+  <nav class="contact-breadcrumb" aria-label="{{ page.t.breadcrumb | escape }}">
+    <a href="{{ '/' | prepend: page.prefix | relative_url }}">{{ page.t.home | escape }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.title | escape }}</span>
+  </nav>
+
+  <section class="contact-hero" aria-labelledby="contact-title">
+    <div>
+      
+      <h1 id="contact-title">{{ page.title | escape }}</h1>
+      <p class="contact-lab-name">{{ site.data[page.locale].site.name | escape }}</p>
+    </div>
+  </section>
+
+  {% if person != '' or join_email != '' or industry_email != '' %}
+  <div class="contact-grid">
+    {% include contact-card.html id='contact-join' title=page.t.join description=page.t.join_text action=page.t.join_action person=person email=join_email %}
+    {% include contact-card.html id='contact-industry' title=page.t.industry description=page.t.industry_text action=page.t.industry_action person=person email=industry_email %}
+  </div>
+  {% endif %}
+
+  <section class="contact-location" aria-labelledby="contact-address-title">
+    <div class="contact-location-heading">
+      <span class="contact-location-mark" aria-hidden="true"></span>
+      <h2 id="contact-address-title">{{ page.t.address | escape }}</h2>
+    </div>
+    {% if affiliation != '' %}<p class="contact-affiliation">{{ affiliation | escape }}</p>{% endif %}
+    {% if address != '' %}<address>{{ address | escape | newline_to_br }}</address>
+    {% else %}<p class="contact-empty">{{ page.t.no_address | escape }}</p>{% endif %}
+    {% if visit_note != '' %}<p class="contact-visit-note">{{ visit_note | escape | newline_to_br }}</p>{% endif %}
+    {% if map_url != '' or website_url != '' %}
+      <div class="contact-location-links">
+        {% if map_url != '' %}<a class="contact-map-link" {% include link-attributes.html url=map_url %}>{{ page.t.map | escape }}<span aria-hidden="true">↗</span></a>{% endif %}
+        {% if website_url != '' %}<a class="contact-website" {% include link-attributes.html url=website_url %}>{{ page.t.related_links | escape }}<span aria-hidden="true">↗</span></a>{% endif %}
+      </div>
+    {% endif %}
+  </section>
+  {% if site.data[page.locale].site.contact.friendly_links.size > 0 %}
+    <section class="contact-friendly-links" aria-labelledby="contact-friendly-links-title">
+      <h2 id="contact-friendly-links-title">{{ page.t.links | escape }}</h2>
+      <ul>
+        {% for link in site.data[page.locale].site.contact.friendly_links %}
+          {% capture link_url %}{% include href.html value=link.url %}{% endcapture %}
+          {% if link_url != '' and link.label %}<li><a {% include link-attributes.html url=link_url %}>{{ link.label | escape }}</a></li>{% endif %}
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+</div>

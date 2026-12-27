@@ -1,0 +1,10 @@
+name: "魏张红"
+name_en: "Zhanghong Wei"
+graduated: false
+group: "masters"
+degree: "硕士"
+entry_year: 2025
+interests: ["声源定位", "语音算法"]
+interests_en: ["Sound source localization", "speech processing algorithms"]
+email: "2895003542@qq.com"
+avatar: "avatar.jpg"

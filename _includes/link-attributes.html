@@ -1,0 +1,8 @@
+{%- assign link_http = include.url | slice: 0, 7 -%}
+{%- assign link_https = include.url | slice: 0, 8 -%}
+href="{{ include.url | escape }}"
+{%- if link_https == 'https://' or link_http == 'http://' -%}
+  {%- assign link_origin = include.url | split: '?' | first | split: '#' | first | split: '/' | slice: 0, 3 | join: '/' | downcase -%}
+  {%- assign site_origin = site.url | default: '' | strip | split: '/' | slice: 0, 3 | join: '/' | downcase -%}
+  {%- if link_origin != site_origin %} target="_blank" rel="noopener noreferrer"{% endif -%}
+{%- endif -%}

@@ -1,0 +1,42 @@
+{% assign activity_directory = '/assets/images/activities/' %}
+{% assign activity_extensions = '.avif,.gif,.jpeg,.jpg,.png,.webp' | split: ',' %}
+{% assign activity_photos = '' | split: ',' %}
+{% for file in site.static_files %}
+  {% assign file_extension = file.extname | downcase %}
+  {% assign activity_path = activity_directory | append: file.name %}
+  {% if file.path == activity_path and activity_extensions contains file_extension %}
+    {% assign activity_photos = activity_photos | push: file %}
+  {% endif %}
+{% endfor %}
+{% if activity_photos.size > 0 %}
+  {% assign activity_photos = activity_photos | sort_natural: 'name' | reverse %}
+  <section class="section activity-gallery" id="activities" aria-labelledby="activities-title">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" id="activities-title">{{ page.t.activities | escape }}</h2>
+        <div class="activity-controls" data-activity-controls hidden>
+          <button type="button" aria-label="{{ page.t.previous_activity | escape }}" aria-controls="activity-photos" data-activity-prev>‹</button>
+          <button type="button" aria-controls="activity-photos" data-activity-toggle data-start="{{ page.t.start_slides | escape }}" data-pause="{{ page.t.pause_slides | escape }}">{{ page.t.pause_slides | escape }}</button>
+          <button type="button" aria-label="{{ page.t.next_activity | escape }}" aria-controls="activity-photos" data-activity-next>›</button>
+        </div>
+      </div>
+      <ul class="activity-photos{% if activity_photos.size == 2 %} activity-photos-pair{% endif %}" id="activity-photos"{% if activity_photos.size > 2 %} tabindex="0" aria-label="{{ page.t.gallery | escape }}"{% endif %}>
+        {% for photo in activity_photos %}
+          {% assign photo_url = photo.name | cgi_escape | replace: '+', '%20' | prepend: activity_directory | relative_url %}
+          {% assign photo_fallback = photo.basename | replace: '_', ' ' | replace: '-', ' ' | normalize_whitespace %}
+          {% assign photo_description = site.data[page.locale].media_labels[photo.name] | default: photo_fallback %}
+          <li><a href="{{ photo_url | escape }}" aria-label="{{ page.t.enlarge_photo | escape }} {{ photo_description | escape }}"><img src="{{ photo_url | escape }}" alt="{{ photo_description | escape }}" loading="lazy" decoding="async"></a></li>
+        {% endfor %}
+      </ul>
+      <dialog class="photo-viewer" aria-label="{{ page.t.enlarge_activity | escape }}" data-activity-viewer>
+        <form method="dialog"><button type="submit" class="photo-viewer-button photo-viewer-close" aria-label="{{ page.t.close_preview | escape }}" autofocus>×</button></form>
+        <img alt="">
+        {% if activity_photos.size > 1 %}
+          <button type="button" class="photo-viewer-button photo-viewer-prev" aria-label="{{ page.t.previous_photo | escape }}" data-viewer-prev>‹</button>
+          <button type="button" class="photo-viewer-button photo-viewer-next" aria-label="{{ page.t.next_photo | escape }}" data-viewer-next>›</button>
+        {% endif %}
+        <span class="photo-viewer-position" data-viewer-position aria-live="polite"></span>
+      </dialog>
+    </div>
+  </section>
+{% endif %}

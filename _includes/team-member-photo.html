@@ -1,0 +1,6 @@
+{% capture photo_url %}{% include href.html value=include.record.avatar %}{% endcapture %}
+{% if photo_url != '' %}
+<div class="member-photo">
+  <img src="{{ photo_url | escape }}" alt="{{ include.record.avatar_alt | default: include.record.name | escape }}" loading="lazy">
+</div>
+{% endif %}

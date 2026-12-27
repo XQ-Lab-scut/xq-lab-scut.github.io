@@ -1,0 +1,99 @@
+<!doctype html>
+{% assign lab = site.data[page.locale].site %}
+{% assign lab_name = lab.short_name | default: lab.name | default: 'X-Quest Lab' %}
+{% assign empty_records = '' | split: ',' %}
+{% assign members = site.data[page.locale].people | default: empty_records %}
+{% assign graduates = site.data[page.locale].alumni | default: empty_records %}
+{% unless lab.show_examples %}
+  {% assign members = members | where_exp: 'member', 'member.example != true' %}
+  {% assign graduates = graduates | where_exp: 'member', 'member.example != true' %}
+{% endunless %}
+{% assign faculty = members | where: 'group', 'faculty' %}
+{% assign postdocs = members | where: 'group', 'postdoc' %}
+{% assign doctoral = members | where: 'group', 'doctoral' %}
+{% assign masters = members | where: 'group', 'masters' %}
+{% assign undergraduates = members | where: 'group', 'undergraduate' %}
+{% assign sample_members = faculty | concat: postdocs | concat: doctoral | concat: masters | concat: undergraduates | concat: graduates | where: 'example', true %}
+{% capture cover_url %}{% include href.html value=lab.team.cover %}{% endcapture %}
+{% assign cover_alt = lab.team.cover_alt | default: '' %}
+<html lang="{{ page.lang | escape }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#27539b">
+  <meta name="description" content="{{ page.description | escape }}">
+  {% if lab.show_examples %}<meta name="robots" content="noindex">{% endif %}
+  {% if site.url and site.url != '' %}<link rel="canonical" href="{{ page.url | absolute_url | escape }}">{% endif %}
+  <title>{{ page.title | escape }} · {{ lab_name | escape }}</title>
+  <link rel="stylesheet" href="{{ '/assets/css/team.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site-footer.css' | relative_url }}">
+  {% include header-assets.html %}
+  <script defer src="{{ '/assets/js/team-interests.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">{{ page.t.skip_main | escape }}</a>
+  {% include header.html %}
+
+  <main id="main-content" tabindex="-1">
+    <section class="team-hero{% if cover_url == '' %} team-hero-no-photo{% else %} team-hero-with-cover{% endif %}" aria-labelledby="page-title">
+      {% if cover_url != '' %}<img src="{{ cover_url | escape }}" alt="{{ cover_alt | escape }}" fetchpriority="high">{% endif %}
+      <div class="container hero-content">
+        <div class="hero-heading"><h1 id="page-title">{{ page.title | escape }}</h1><p lang="{{ page.lang }}">{{ lab.name | default: lab_name | escape }}</p></div>
+      </div>
+    </section>
+
+    <div class="container page-content">
+      <nav class="team-jumps" aria-label="{{ page.t.people_by_role | escape }}">
+        <a href="#faculty">{{ page.t.faculty | escape }}</a>
+        {% if postdocs.size > 0 %}<a href="#postdoc">{{ page.t.postdocs | escape }}</a>{% endif %}
+        {% if doctoral.size > 0 %}<a href="#doctoral">{{ page.t.doctoral | escape }}</a>{% endif %}
+        {% if masters.size > 0 %}<a href="#masters">{{ page.t.masters | escape }}</a>{% endif %}
+        {% if undergraduates.size > 0 %}<a href="#undergraduate">{{ page.t.undergraduates | escape }}</a>{% endif %}
+        {% if graduates.size > 0 %}<a href="#alumni">{{ page.t.alumni | escape }}</a>{% endif %}
+      </nav>
+      <section class="team-section" id="faculty" aria-labelledby="faculty-title">
+        <div class="section-heading"><h2 id="faculty-title">{{ page.t.faculty | escape }}</h2></div>
+        {% for member in faculty %}
+          {% capture avatar_url %}{% include href.html value=member.avatar %}{% endcapture %}
+          {% capture profile_url %}{% include href.html value=member.homepage %}{% endcapture %}
+          {% assign email = member.email | default: '' %}
+          <article class="faculty-card">
+            <div class="faculty-photo">
+              {% if avatar_url != '' %}<img src="{{ avatar_url | escape }}" alt="{{ member.avatar_alt | default: '' | escape }}" loading="lazy">
+              {% else %}<span class="photo-placeholder">{{ page.t.photo_missing | escape }}</span>{% endif %}
+            </div>
+            <div class="faculty-copy">
+              {% if member.title and member.title != '' %}<p class="faculty-label">{{ member.title | escape }}</p>{% endif %}
+              {% include example-label.html record=member %}
+              <div class="faculty-name"><h3>{{ member.name | default: page.t.name_missing | escape }}</h3>{% if member.role and member.role != '' %}<span>{{ member.role | escape }}</span>{% endif %}</div>
+              {% if member.bio and member.bio != '' %}<p class="faculty-bio">{{ member.bio | escape | newline_to_br }}</p>{% endif %}
+              {% if member.interests.size > 0 %}
+                <div class="faculty-interests" aria-label="{{ page.t.interests | escape }}">{% for interest in member.interests %}<span>{{ interest | escape }}</span>{% endfor %}</div>
+              {% endif %}
+              {% if email != '' or profile_url != '' %}
+                <div class="faculty-contact">
+                  {% if email != '' %}<span class="contact-label">{{ page.t.email | escape }}</span><a href="mailto:{{ email | escape }}">{{ email | escape }}</a>{% endif %}
+                  {% if profile_url != '' %}<a {% include link-attributes.html url=profile_url %}>{{ page.t.profile | escape }}</a>{% endif %}
+                </div>
+              {% endif %}
+            </div>
+          </article>
+        {% else %}
+          <p class="team-empty">{{ page.t.no_faculty | escape }}</p>
+        {% endfor %}
+      </section>
+
+      {% include team-cohorts.html id='postdoc' title=page.t.postdocs records=postdocs status=page.t.current year_prefix=page.t.joined year_suffix=page.t.joined_suffix missing_year=page.t.start_missing %}
+      {% include team-cohorts.html id='doctoral' title=page.t.doctoral records=doctoral year_suffix=page.t.cohort missing_year=page.t.cohort_missing %}
+      {% include team-cohorts.html id='masters' title=page.t.masters records=masters year_suffix=page.t.cohort missing_year=page.t.cohort_missing %}
+      {% include team-cohorts.html id='undergraduate' title=page.t.undergraduates records=undergraduates year_suffix=page.t.cohort missing_year=page.t.cohort_missing %}
+      {% include alumni-list.html records=graduates %}
+
+      {% if sample_members.size > 0 %}
+        <p class="template-note">{{ page.t.sample_profiles | escape }}</p>
+      {% endif %}
+    </div>
+  </main>
+  {% include footer.html %}
+</body>
+</html>

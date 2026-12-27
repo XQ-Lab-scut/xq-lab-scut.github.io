@@ -1,0 +1,18 @@
+{% assign destination = page.target %}
+{% if destination == '/people/#alumni' %}
+  {% assign graduates = site.data[page.locale].alumni %}
+  {% unless site.data[page.locale].site.show_examples %}{% assign graduates = graduates | where_exp: 'member', 'member.example != true' %}{% endunless %}
+  {% if graduates.size == 0 %}{% assign destination = '/people/' %}{% endif %}
+{% endif %}
+{% capture target_url %}{% include href.html value=destination %}{% endcapture %}
+<!doctype html>
+<html lang="{{ page.lang | escape }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="0; url={{ target_url | escape }}">
+  <title>{{ page.title | escape }} · {{ site.data[page.locale].site.name | escape }}</title>
+  <link rel="canonical" href="{{ destination | prepend: page.prefix | absolute_url | escape }}">
+</head>
+<body><main><h1>{{ page.title | escape }}</h1><p><a {% include link-attributes.html url=target_url %}>{{ page.t.go_section | escape }}</a></p></main></body>
+</html>

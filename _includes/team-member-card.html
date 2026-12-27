@@ -1,0 +1,41 @@
+{% assign person = include.record %}
+{% assign heading = include.heading %}
+{% assign email = person.email | default: '' %}
+{% capture profile_url %}{% include href.html value=person.homepage %}{% endcapture %}
+<article class="member-card student-card">
+  {% if person.card_background and person.card_background != '' %}
+    <img class="student-card-background" src="{{ person.card_background | relative_url | escape }}" alt="" loading="lazy">
+  {% endif %}
+  {% if include.status %}<span class="status">{{ include.status | escape }}</span>{% endif %}
+  {% include example-label.html record=person %}
+  <div class="member-profile">
+    {% include team-member-photo.html record=person %}
+    <div>
+      <div class="member-identity">
+        <{{ heading }}>{{ person.name | default: page.t.name_missing | escape }}</{{ heading }}>
+        {% unless include.group == 'doctoral' or include.group == 'masters' or include.group == 'undergraduate' %}
+          {% if person.role and person.role != '' %}<p>{{ person.role | escape }}</p>{% endif %}
+        {% endunless %}
+      </div>
+      {% if email != '' or profile_url != '' %}
+        <dl class="member-fields">
+          {% if email != '' %}<div><dt>{{ page.t.email | escape }}</dt><dd class="email"><a href="mailto:{{ email | escape }}">{{ email | escape | replace: '@', '<wbr>@' }}</a></dd></div>{% endif %}
+          {% if profile_url != '' %}<div><dt>{{ page.t.profile | escape }}</dt><dd><a {% include link-attributes.html url=profile_url %}>{{ page.t.view_profile | escape }}</a></dd></div>{% endif %}
+        </dl>
+      {% endif %}
+    </div>
+  </div>
+  {% if person.interests.size > 0 %}
+    <dl class="member-fields student-interests">
+      <div>
+        <dt>{{ page.t.interests | escape }}</dt>
+        <dd>
+          <p data-interest-text>{{ person.interests | join: page.t.separator | escape }}</p>
+          <span class="student-interest-action">
+            <button type="button" data-interest-toggle data-less="{{ page.t.less | escape }}" data-more="{{ page.t.more | escape }}" hidden aria-expanded="false">{{ page.t.more | escape }}</button>
+          </span>
+        </dd>
+      </div>
+    </dl>
+  {% endif %}
+</article>

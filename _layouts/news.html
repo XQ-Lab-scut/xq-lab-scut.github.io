@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<div class="contact-page">
+  <nav class="contact-breadcrumb" aria-label="{{ page.t.breadcrumb | escape }}"><a href="{{ '/' | prepend: page.prefix | relative_url }}">{{ page.t.home | escape }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.title | escape }}</span></nav>
+  <section class="contact-hero" aria-labelledby="news-page-title">
+    <div><h1 id="news-page-title">{{ page.title | escape }}</h1></div>
+  </section>
+  {% include news-list.html %}
+</div>

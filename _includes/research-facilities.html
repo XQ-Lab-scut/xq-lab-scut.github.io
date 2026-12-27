@@ -1,0 +1,29 @@
+{% assign facility_directory = '/assets/images/facilities/' %}
+{% assign facility_extensions = '.avif,.gif,.jpeg,.jpg,.png,.webp' | split: ',' %}
+{% assign facilities = '' | split: ',' %}
+{% for file in site.static_files %}
+  {% assign extension = file.extname | downcase %}
+  {% assign expected_path = facility_directory | append: file.name %}
+  {% if file.path == expected_path and facility_extensions contains extension %}
+    {% assign facilities = facilities | push: file %}
+  {% endif %}
+{% endfor %}
+{% assign facilities = facilities | sort_natural: 'name' %}
+<section class="section white" id="equipment" aria-labelledby="equipment-title">
+  <div class="container">
+    <div class="section-head"><div><h2 id="equipment-title">{{ page.t.equipment | escape }}</h2></div></div>
+    {% if facilities.size > 0 %}
+      <div class="assets-grid">
+        {% for facility in facilities %}
+          {% assign image_url = facility.name | cgi_escape | replace: '+', '%20' | prepend: facility_directory | relative_url %}
+          <article class="asset-card">
+            <div class="asset-image has-image">
+              <img src="{{ image_url | escape }}" alt="" loading="lazy">
+            </div>
+            <h3 class="asset-name">{{ site.data[page.locale].media_labels[facility.basename] | default: facility.basename | escape }}</h3>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}<p class="empty-state">{{ page.t.no_equipment | escape }}</p>{% endif %}
+  </div>
+</section>

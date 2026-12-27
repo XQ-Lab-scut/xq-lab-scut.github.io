@@ -1,0 +1,36 @@
+{% if include.records.size > 0 %}
+<section class="team-section" id="alumni" aria-labelledby="alumni-title">
+  <div class="section-heading"><h2 id="alumni-title">{{ page.t.alumni | escape }}</h2></div>
+  <div class="alumni-grid">
+    {% for member in include.records %}
+      {% assign entry_year = member.entry_year | default: '' %}
+      {% assign graduation_year = member.graduation_year | default: '' %}
+      {% assign degree = member.degree | default: '' %}
+      {% assign destination = member.destination | default: '' %}
+      <article class="member-card alumni-card">
+        <span class="status graduated">{{ page.t.graduated | escape }}</span>
+        {% include example-label.html record=member %}
+        <div class="member-profile">
+          {% include team-member-photo.html record=member %}
+          <div>
+            <div class="member-identity">
+              <h3>{{ member.name | default: page.t.name_missing | escape }}</h3>
+              {% if entry_year != '' or degree != '' or graduation_year != '' %}
+                <span class="alumni-degree">
+                  {% if entry_year != '' %}{{ entry_year | escape }}{{ page.t.cohort | escape }} {% endif %}{{ degree | escape }}
+                  {% if graduation_year != '' %}<small>{% if entry_year != '' or degree != '' %}· {% endif %}{{ page.t.graduation | escape }}{{ graduation_year | escape }}{{ page.t.graduation_suffix | escape }}</small>{% endif %}
+                </span>
+              {% endif %}
+            </div>
+            {% if destination != '' %}
+              <dl class="member-fields">
+                <div><dt>{{ page.t.next_position | escape }}</dt><dd>{{ destination | escape }}</dd></div>
+              </dl>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

@@ -1,0 +1,131 @@
+# 科研项目填写模板
+# 新增项目时，复制下方整个「- name」条目到文件末尾，去掉每行开头的「# 」。
+# 保留字段缩进。若文件只有空列表 []，用新条目替换 []。
+# 填写可公开的资料，可选字段没有内容时可留空或删去。
+# 项目配图和可公开的附件统一放在 assets/images/projects/。
+
+# - name: "项目全名"                         # 填写立项或对外使用的正式名称
+#   description: "简述研究目标和主要内容"      # 建议用一至两句话
+#   start: ""                                # 起始时间，例如 "2026" 或 "2026-01"
+#   end: ""                                  # 结束时间；不明确时留空
+#   funding: ""                              # 可选，资助计划、基金名称或合作单位
+#   direction: ""                            # 可选，关联的研究方向
+#   lead: ""                                 # 可选，项目负责人
+#   image: "/assets/images/projects/"        # 可选，例如 "/assets/images/projects/project.png"
+#   image_alt: ""                            # 有配图时，简述图中内容
+#   links:                                   # 没有链接时可写 links: [] 或删去此字段
+#     - label: "项目介绍"                     # 链接显示文字
+#       url: "https://example.org/project"    # 可填公开网址或站内附件路径，例如 "/assets/images/projects/report.pdf"
+
+- name: "基于大数据的增材制造工艺开发软件平台"
+  name_en: "A Data-Driven Software Platform for Additive Manufacturing Process Development"
+  description: "增材制造与激光制造"
+  description_en: "Additive manufacturing and laser processing"
+  lead: "陈小奇"
+  lead_en: "Xiaoqi Chen"
+  start: "2024-01"
+  end: "2026-12"
+- name: "具身智能机器人团队"
+  name_en: "Embodied Robotics Team"
+  description: "应用基础研究"
+  description_en: "Applied basic research"
+  lead: "陈小奇"
+  lead_en: "Xiaoqi Chen"
+  start: "2024-12-25"
+  end: "2029-12-24"
+- name: "基于机器视觉和力控的封严件智能磨削"
+  name_en: "Intelligent Grinding of Turbine Seals Using Machine Vision and Force Control"
+  image: "/assets/images/projects/turbine-seal-grinding.jpg"
+  image_alt: "航空发动机涡轮封严件上的蜂窝结构"
+  image_alt_en: "Honeycomb structure on an aircraft engine turbine seal."
+  description: |-
+    将视觉定位与柔顺力控用于民航发动机涡轮封严件修复，以机器人磨削去除磨损的镍基蜂窝带。
+    团队成员：陈小奇、陈华斌、柴泽、马祥、李锡九。
+  description_en: |-
+    We combine vision-based localization and compliant force control to repair turbine seals in civil aircraft engines. A robotic grinding system removes worn nickel-based honeycomb strips.
+    Team — Xiaoqi Chen, Huabin Chen, Ze Chai, Xiang Ma, Xiqiu Li
+- name: "智能化增材/减材高端装备与技术应用产业化"
+  name_en: "Commercializing Intelligent Equipment for Hybrid Additive and Subtractive Manufacturing"
+  image: "/assets/images/projects/additive-subtractive-equipment.jpg"
+  image_alt: "配置双机械臂的增减材机器人工作站布局"
+  image_alt_en: "Layout of a dual-arm robotic workcell for hybrid additive and subtractive manufacturing."
+  description: |-
+    将焊接传感和磨抛技术集成到机器人装备中，面向高温合金零件的成形、修复与表面处理。
+    团队成员：陈小奇、陈华斌、柴泽、方波、沈静峰。
+  description_en: |-
+    We integrate weld sensing, grinding, and polishing into robotic systems to fabricate, repair, and finish superalloy parts.
+    Team — Xiaoqi Chen, Huabin Chen, Ze Chai, Bo Fang, Jingfeng Shen
+  funding: "宁波市“3315计划”资本引才项目"
+  funding_en: "Ningbo 3315 Plan, investment-backed talent recruitment program"
+- name: "基于视觉技术的智能焊接及磨削机器人系统研发及产业化"
+  name_en: "Development and Commercialization of Vision-Guided Welding and Grinding Robots"
+  image: "/assets/images/projects/vision-guided-welding-grinding.jpg"
+  image_alt: "焊接机器人末端的视觉装置向工件投射激光线"
+  image_alt_en: "A vision sensor on a welding robot projects a laser line onto a workpiece."
+  description: |-
+    研发具备焊缝跟踪和熔透控制能力的机器人焊接系统，并开发适用于复杂曲面的智能磨削系统。
+    团队成员：陈小奇、陈善本、陈华斌、许燕玲、唐国宝、刘尔彬。
+  description_en: |-
+    We develop robotic welding systems that track seams and control penetration, as well as grinding systems that follow complex curved surfaces.
+    Team — Xiaoqi Chen, Shanben Chen, Huabin Chen, Yanling Xu, Guobao Tang, Erbin Liu
+  funding: "广州开发区创新创业领军人才项目"
+  funding_en: "Guangzhou Development District Program for Leading Innovators and Entrepreneurs"
+- name: "金属材料激光定向能量沉积的工艺研究与数字孪生"
+  name_en: "Laser Directed Energy Deposition of Metals and Digital Twinning"
+  image: "/assets/images/projects/laser-deposition-digital-twin.jpg"
+  image_alt: "机械臂和金属激光沉积实验装置"
+  image_alt_en: "Robotic arm and experimental setup for laser metal deposition."
+  description: |-
+    研究金属激光沉积中的熔池与凝固行为，建立工艺、组织和性能之间的关联，为数字孪生预测及尺寸控制提供依据。
+    团队成员：张理、陈小奇、周伟、毕贵军、徐山清。
+  description_en: |-
+    We study melt pool behavior and solidification during laser deposition of metals. We link process conditions, microstructure, and material properties to improve digital twin predictions and dimensional control.
+    Team — Li Zhang, Xiaoqi Chen, Wei Zhou, Guijun Bi, Shanqing Xu
+- name: "森林砍伐创新解决方案"
+  name_en: "Innovative Solutions for Forest Harvesting"
+  image: "/assets/images/projects/steep-terrain-forestry.jpg"
+  image_alt: "陡坡林地作业机器人的双端夹持机构设计图"
+  image_alt_en: "Design of a double-ended gripper for a steep-terrain forestry robot."
+  description: |-
+    开发面向陡坡林地的遥控伐木设备和索道集材系统，减少作业人员在坡地直接操作的需求。
+    团队成员：陈小奇、Richard Parker、Keith Raymond、Russell Dale。
+  description_en: |-
+    We develop remotely operated tree-felling equipment and cable yarding systems to reduce the need for workers to operate directly on steep slopes.
+    Team — Xiaoqi Chen, Richard Parker, Keith Raymond, Russell Dale
+  funding: "新西兰第一产业增长重点专项"
+  funding_en: "New Zealand Primary Growth Partnership"
+- name: "基于视觉的自动修枝"
+  name_en: "Vision-Guided Automated Pruning"
+  image: "/assets/images/projects/vision-guided-pruning.jpg"
+  image_alt: "葡萄枝修剪装置及枝条识别结果"
+  image_alt_en: "Grapevine pruning mechanism and detected branches."
+  description: |-
+    结合实时深度成像与低成本机械臂，开发可适应葡萄园环境和不同修剪任务的移动机器人。
+    团队成员：Richard Green、陈小奇、Valerie Saxton、Tom Botterill。
+  description_en: |-
+    We combine real-time depth imaging with a low-cost robotic arm to build a mobile robot that adapts to vineyard conditions and different pruning tasks.
+    Team — Richard Green, Xiaoqi Chen, Valerie Saxton, Tom Botterill
+  funding: "新西兰商业创新和就业部重点专项"
+  funding_en: "New Zealand Ministry of Business, Innovation and Employment"
+- name: "用于大型储罐检测的无束缚爬壁机器人"
+  name_en: "An Untethered Wall-Climbing Robot for Large Storage Tank Inspection"
+  image: "/assets/images/projects/tank-inspection-climbing-robot.jpg"
+  image_alt: "用于储罐检测的履带式爬壁机器人样机"
+  image_alt_en: "A tracked wall-climbing robot prototype for tank inspection."
+  description: |-
+    将已获专利的爬壁平台拓展到大型储罐的检测作业，并评估其在乳制品行业的应用。
+    团队成员：陈小奇、James Robertson、Andrew William Taylor 等。
+  description_en: |-
+    We adapt a patented climbing platform to inspect large storage tanks and evaluate its use in the dairy industry.
+    Team — Xiaoqi Chen, James Robertson, Andrew William Taylor, and others
+- name: "智能气动人工肌肉驱动按需辅助的膝关节外骨骼"
+  name_en: "An Assist-as-Needed Knee Exoskeleton Powered by Pneumatic Artificial Muscles"
+  image: "/assets/images/projects/knee-exoskeleton.jpg"
+  image_alt: "测试者佩戴膝关节外骨骼在跑步机上行走"
+  image_alt_en: "A participant walks on a treadmill wearing a knee exoskeleton."
+  description: |-
+    利用大腿肌肉活动和膝关节角度识别运动意图，由气动人工肌肉按需提供膝部助力。
+    团队成员：陈小奇、Mervin Chandrapal、Julian Murphy。
+  description_en: |-
+    The exoskeleton uses thigh muscle activity and knee angle to infer movement intent. Pneumatic artificial muscles provide knee assistance as needed.
+    Team — Xiaoqi Chen, Mervin Chandrapal, Julian Murphy

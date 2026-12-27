@@ -1,0 +1,78 @@
+{% assign outcome = include.outcome %}
+{% assign outcome_type = outcome.type | default: '' %}
+{% assign contributors = outcome.authors %}
+{% case outcome_type %}
+  {% when 'journal' %}{% assign type_label = page.t.journal %}
+  {% when 'conference' %}{% assign type_label = page.t.conference %}
+  {% when 'patent' %}
+    {% assign type_label = page.t.patent %}
+    {% assign contributors = outcome.inventors %}
+  {% when 'competition' %}
+    {% assign type_label = page.t.competition %}
+  {% else %}{% assign type_label = page.t.paper %}
+{% endcase %}
+{% capture outcome_url %}{% include href.html value=outcome.link %}{% endcapture %}
+{% assign doi = outcome.doi | default: '' | strip %}
+{% capture doi_url %}{% if doi != '' %}https://doi.org/{{ doi | uri_escape }}{% endif %}{% endcapture %}
+{% assign title_url = doi_url | default: outcome_url %}
+{% assign competition_url = '' %}
+{% assign heading = outcome.title | default: '' | strip %}
+{% assign venue = outcome.venue | default: '' | strip %}
+{% assign award = outcome.award | default: '' | strip %}
+{% if outcome_type == 'competition' %}
+  {% assign competition_url = outcome_url %}
+  {% assign title_url = '' %}
+  {% if heading == '' %}
+    {% assign heading = venue %}
+  {% elsif venue != '' and venue != heading %}
+    {% assign heading = venue | append: ' — ' | append: heading %}
+  {% endif %}
+  {% assign heading = heading | default: page.t.title_missing %}
+  {% if award != '' %}
+    {% assign heading = heading | append: ' (' | append: award | append: ')' %}
+  {% endif %}
+  {% assign venue = '' %}
+  {% assign award = '' %}
+{% endif %}
+{% assign patent_number = outcome.patent_number | default: '' | strip %}
+{% assign month_number = outcome.month | default: 0 | plus: 0 %}
+{% capture outcome_month %}{% if outcome_type == 'competition' and month_number >= 1 and month_number <= 12 %}{{ '2000-' | append: month_number | append: '-01' | date: page.t.month }}{% endif %}{% endcapture %}
+{% assign show_example_label = false %}
+{% if outcome.example == true and include.show_example > 0 %}{% assign show_example_label = true %}{% endif %}
+
+<li class="outcome-card" data-type="{{ outcome_type | escape }}" tabindex="-1">
+  {% assign heading = heading | default: page.t.title_missing | escape %}
+  <h4><span class="outcome-type-label">{{ type_label | escape }}</span> {% if title_url != '' %}<a {% include link-attributes.html url=title_url %}>{{ heading }}</a>{% else %}{{ heading }}{% endif %}</h4>
+  {% if venue != '' or award != '' or contributors.size > 0 or patent_number != '' or outcome_month != '' or competition_url != '' or show_example_label %}
+    <p class="outcome-citation">
+      {% if venue != '' %}<span class="outcome-venue">{{ venue | escape }}</span>{% endif %}
+      {% if award != '' %}<span>{{ award | escape }}</span>{% endif %}
+      {% if outcome_type == 'patent' and contributors.size > 0 %}
+        <span>
+          {%- for name in contributors -%}
+            {%- unless forloop.first -%}{{ page.t.separator | escape }}{%- endunless -%}
+            {%- assign normalized_name = name | downcase | remove: ' ' | remove: '-' -%}
+            {%- if name == '陈小奇' or normalized_name == 'xiaoqichen' -%}
+              <strong>{{ name | escape }}</strong>
+            {%- else -%}
+              {{ name | escape }}
+            {%- endif -%}
+          {%- endfor -%}
+        </span>
+      {% elsif contributors.size > 0 %}
+        <span>{{ contributors | join: page.t.separator | escape }}</span>
+      {% endif %}
+      {% if patent_number != '' %}
+        <span>{% if outcome.grant_region %}{{ outcome.grant_region | escape }} · {{ page.t.grant_number | escape }}{% else %}{{ page.t.patent_number | escape }}{% endif %} {{ patent_number | escape }}</span>
+        {% if outcome.related_grants %}<span>{{ page.t.related | escape }} {{ outcome.related_grants | escape }}</span>{% endif %}
+      {% endif %}
+      {% if outcome_month != '' %}<span>{{ outcome_month }}</span>{% endif %}
+      {% if competition_url != '' %}<a {% include link-attributes.html url=competition_url %}>{{ page.t.competition_details | escape }}</a>{% endif %}
+      {% if show_example_label %}<span>{{ page.t.sample | escape }}</span>{% endif %}
+    </p>
+  {% endif %}
+  {% assign keywords = outcome.keywords | join: '|' | split: '|' %}
+  {% if keywords.size > 0 %}
+    <p class="outcome-keywords"><span>{{ page.t.keywords | escape }}</span> {{ keywords | join: ' · ' | escape }}</p>
+  {% endif %}
+</li>

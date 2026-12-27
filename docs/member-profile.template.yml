@@ -1,0 +1,26 @@
+# 复制到 members/你的名字拼音/profile.yml，目录用小写拼音和连字符，例如 li-ming。
+# 可选字段需要时取消行首的 #。
+name: ""             # 必填，填写获准公开的姓名
+name_en: ""          # 采用本人确认的英文署名
+graduated: false     # 在组填 false，毕业后改为 true；不用引号
+group: doctoral      # 四选一：postdoc 博士后、doctoral 博士生、masters 硕士生、undergraduate 本科生
+
+# 常用资料
+degree: "博士"                       # 毕业成员卡片上的培养阶段，例如博士后、博士、硕士、本科
+entry_year: 2026                     # 四位整数。学生填入学年份，博士后填进站年份，用于团队页分组
+interests: ["具身智能", "机器人操作"]  # 每项单独用引号，多个方向用逗号分开
+interests_en: ["Embodied AI", "Robot manipulation"]
+email: "name@example.com"             
+avatar: "avatar.jpg"                 # 肖像，同级目录文件名
+
+# 按需补充
+# international: true                       # 国际学生填true
+# homepage: "https://example.com/"          # 公开个人主页链接
+# card_background: "card-background.jpg"    # 学生卡片右上角背景，同级目录文件名
+# avatar_alt_en: "Portrait of Ming Li"
+# avatar_alt: "肖像"                        # 头像的简短文字说明
+
+# 毕业后补充
+# graduation_year: 2030                     # 四位整数，用于校友名单排序
+# destination_en: "Example University"
+# destination: "某单位"                      # 只填获准公开的具体单位名称。

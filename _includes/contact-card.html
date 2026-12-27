@@ -1,0 +1,15 @@
+{% if include.person != '' or include.email != '' %}
+<section class="contact-panel" aria-labelledby="{{ include.id | escape }}">
+  <h2 id="{{ include.id | escape }}">{{ include.title | escape }}</h2>
+  <p class="contact-card-description">{{ include.description | escape }}</p>
+  <dl class="contact-rows">
+    {% if include.person != '' %}<div><dt>{{ page.t.contact_person | escape }}</dt><dd>{{ include.person | escape }}</dd></div>{% endif %}
+    {% if include.email != '' %}<div><dt>{{ page.t.email | escape }}</dt><dd><a href="mailto:{{ include.email | escape }}">{{ include.email | escape }}</a></dd></div>{% endif %}
+  </dl>
+  {% if include.email != '' %}
+    <div class="contact-actions">
+      <a class="contact-button" href="mailto:{{ include.email | escape }}?subject={{ include.title | uri_escape | escape }}">{{ include.action | escape }}<span aria-hidden="true">↗</span></a>
+    </div>
+  {% endif %}
+</section>
+{% endif %}

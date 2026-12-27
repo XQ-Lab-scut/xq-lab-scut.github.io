@@ -1,0 +1,33 @@
+{% assign directions = site.data[page.locale].research %}
+{% unless site.data[page.locale].site.show_examples %}{% assign directions = directions | where_exp: 'item', 'item.example != true' %}{% endunless %}
+{% assign directions = directions | sort: 'research_order', 'last' %}
+<section class="section white" id="directions" aria-labelledby="directionsTitle">
+  <div class="container">
+    <div class="section-head"><div><h2 id="directionsTitle">{{ page.t.research_areas | escape }}</h2></div></div>
+    {% if directions.size > 0 %}
+      <div class="directions-grid">
+        {% for direction in directions %}
+          {% assign image = direction.research_page_image | default: direction.line_art_image | default: direction.image %}
+          {% capture image_url %}{% include href.html value=image %}{% endcapture %}
+          {% capture detail_url %}{% include href.html value=direction.link %}{% endcapture %}
+          <article class="direction-card"{% if direction.id %} id="{{ direction.id | escape }}"{% endif %}>
+            <div class="direction-heading">
+              {% if image_url != '' %}
+                <a class="direction-pic" href="{{ image_url | escape }}" data-zoom aria-label="{{ page.t.enlarge_direction | escape }} {{ direction.name | escape }}">
+                  <img src="{{ image_url | escape }}" alt="{{ direction.image_alt | default: '' | escape }}" loading="lazy" decoding="async">
+                </a>
+              {% endif %}
+              <div class="direction-copy">
+                {% if direction.example == true %}<span class="example-label">{{ page.t.sample_entry | escape }}</span>{% endif %}
+                <h3>{{ direction.name | default: page.t.no_area | escape }}</h3>
+              </div>
+            </div>
+            {% if direction.description and direction.description != '' %}<p>{{ direction.description | escape | newline_to_br }}</p>{% endif %}
+            {% if direction.keywords.size > 0 %}<div class="tags">{% for keyword in direction.keywords %}<span class="tag">{{ keyword | escape }}</span>{% endfor %}</div>{% endif %}
+            {% if detail_url != '' %}<ul class="record-links"><li><a {% include link-attributes.html url=detail_url %}>{{ page.t.explore | escape }}</a></li></ul>{% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}<p class="empty-state">{{ page.t.no_research | escape }}</p>{% endif %}
+  </div>
+</section>

@@ -1,0 +1,41 @@
+{% assign footer_lab = site.data[page.locale].site %}
+{% assign footer_name = footer_lab.name | default: 'X-Quest Lab' %}
+{% assign footer_contact = footer_lab.contact %}
+{% capture footer_website %}{% include href.html value=footer_contact.website %}{% endcapture %}
+<footer class="site-footer"{% if include.anchor %} id="{{ include.anchor | escape }}"{% endif %}>
+  <div class="site-footer-content">
+    <div class="site-footer-grid">
+      <div>
+        <div class="site-footer-name">{{ footer_name | escape }}</div>
+        {% if footer_contact.affiliation and footer_contact.affiliation != '' %}<p>{{ footer_contact.affiliation | escape }}</p>{% endif %}
+        {% if footer_contact.person and footer_contact.person != '' %}<p>{{ footer_contact.person | escape }}</p>{% endif %}
+        {% if footer_contact.address and footer_contact.address != '' %}<p>{{ footer_contact.address | escape | newline_to_br }}</p>{% endif %}
+        {% if footer_contact.email and footer_contact.email != '' %}<p><a href="mailto:{{ footer_contact.email | escape }}">{{ footer_contact.email | escape }}</a></p>{% endif %}
+        <a href="{{ '/contact/' | prepend: page.prefix | relative_url }}"{% if page.route == '/contact/' %} aria-current="page"{% endif %}>{{ page.t.contact | escape }}</a>
+      </div>
+      <nav aria-label="{{ page.t.quick_links | escape }}">
+        <div class="site-footer-heading">{{ page.t.quick_links | escape }}</div>
+        <a href="{{ '/' | prepend: page.prefix | relative_url }}"{% if page.route == '/' %} aria-current="page"{% endif %}>{{ page.t.home | escape }}</a>
+        {% for item in footer_lab.main_navigation %}
+          {% if item.path == '/contact/' %}{% continue %}{% endif %}
+          {% capture footer_url %}{% include href.html value=item.path %}{% endcapture %}
+          {% if footer_url != '' and item.label %}<a {% include link-attributes.html url=footer_url %}{% if item.path == page.route %} aria-current="page"{% endif %}>{{ item.label | escape }}</a>{% endif %}
+        {% endfor %}
+      </nav>
+      <nav aria-label="{{ page.t.resources | escape }}">
+        <div class="site-footer-heading">{{ page.t.resources | escape }}</div>
+        <a href="{{ '/research/' | prepend: page.prefix | relative_url }}#directions">{{ page.t.research_areas | escape }}</a>
+        <a href="{{ '/research/' | prepend: page.prefix | relative_url }}#projects">{{ page.t.research_projects | escape }}</a>
+        <a href="{{ '/facilities/' | prepend: page.prefix | relative_url }}#equipment">{{ page.t.equipment | escape }}</a>
+        <a href="{{ '/facilities/' | prepend: page.prefix | relative_url }}#partners">{{ page.t.partners | escape }}</a>
+        {% if footer_website != '' %}<p><a {% include link-attributes.html url=footer_website %}>{{ page.t.related_links | escape }}</a></p>{% endif %}
+      </nav>
+    </div>
+    <div class="site-footer-copyright">© {{ site.time | date: '%Y' }} {{ footer_name | escape }}</div>
+  </div>
+</footer>
+<button class="back-to-top" id="back-to-top" type="button" hidden>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+  {{ page.t.top | escape }}
+</button>
+<script defer src="{{ '/assets/js/back-to-top.js' | relative_url }}"></script>
