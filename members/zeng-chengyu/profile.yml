@@ -5,8 +5,6 @@ group: "doctoral"
 degree: "博士"
 entry_year: 2026
 interests: ["灵巧手","夹爪"]
-interests_en: ["Dexterous robotic hands"]
-interests: ["灵巧手"]
 interests_en: ["Dexterous robotic hands","gripper"]
 email: "wicyzeng@mail.scut.edu.cn"
 avatar: "avatar.png"
