@@ -16,11 +16,12 @@
       <div class="assets-grid">
         {% for facility in facilities %}
           {% assign image_url = facility.name | cgi_escape | replace: '+', '%20' | prepend: facility_directory | relative_url %}
+          {% assign equipment_name = site.data[page.locale].media_labels[facility.basename] | default: facility.basename %}
           <article class="asset-card">
-            <div class="asset-image has-image">
-              <img src="{{ image_url | escape }}" alt="" loading="lazy">
-            </div>
-            <h3 class="asset-name">{{ site.data[page.locale].media_labels[facility.basename] | default: facility.basename | escape }}</h3>
+            <a class="asset-image has-image" href="{{ image_url | escape }}" data-zoom aria-label="{{ page.t.enlarge | escape }} · {{ equipment_name | escape }}">
+              <img src="{{ image_url | escape }}" alt="{{ equipment_name | escape }}" loading="lazy">
+            </a>
+            <h3 class="asset-name">{{ equipment_name | escape }}</h3>
           </article>
         {% endfor %}
       </div>
