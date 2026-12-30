@@ -103,7 +103,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .core-team-list a:is(:hover, :focus-visible) { border-color: var(--primary); }
 .core-team-list a:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: 4px; }
 
-.assets-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.assets-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .asset-card { overflow: hidden; background: #fff; border: 1px solid #e3e9f1; border-radius: 14px; min-width: 0; transition: transform .22s, box-shadow .22s, border-color .22s; }
 .asset-card:hover { transform: translateY(-3px); border-color: #d5dfeb; box-shadow: var(--shadow); }
 .asset-image { aspect-ratio: 9 / 10; position: relative; background: #edf0f4; color: #a3adbb; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #e5eaf1; overflow: hidden; cursor: zoom-in; }
