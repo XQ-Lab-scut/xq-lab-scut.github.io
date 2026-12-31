@@ -82,7 +82,7 @@ name,link
 
 团队页合照在 `site.yml` 的 `team.cover` 和 `team.cover_alt` 中维护。学生缺少头像时卡片仅显示文字，无成员的学生分组、博士后和毕业成员区自动隐藏。
 
-联系页读取 `site.yml` 的 `contact`。分别用 `join_email` 和 `industry_email` 填写招生、合作邮箱，留空时使用通用邮箱 `email`。没有联系人和邮箱时隐藏对应卡片。
+联系页读取 `site.yml` 的 `contact`。`join_faculty` 指定教师资料文件名（不含扩展名），招募联系人和邮箱与团队页同步。填写 `join_email` 可覆盖招募邮箱。招募正文在 `translations.yml` 的中英文 `join_text` 中维护。填写 `industry_email` 后显示合作栏目。
 
 ## 补充展示字段
 
@@ -117,5 +117,9 @@ name,link
 
 - 实验室的牌匾放入 `assets/images/platforms/`，在 `_data/platform_plaques.yml` 中填写名称 `name`、图片路径 `image` 和负责人 `lead`。负责人留空时隐藏该行。
 - 仪器设备的照片直接放入 `assets/images/facilities/`。网页按文件名排序，以去掉扩展名的文件名作为设备名称。
-- 合作交流中的 Invited Speaker 在 `_data/invited_speakers.yml` 维护。每场报告填写日期 `date`（如 `"2026-10-17"`）、姓名 `name`、头像路径 `photo`、单位 `affiliation`、职称 `position`、题目 `title`（不加书名号）和摘要 `abstract`。日期仅用于倒序排列。
+
+## 合作交流页
+
+- Invited Speakers 在 `_data/invited_speakers.yml` 维护。每场报告填写日期 `date`（如 `"2026-10-17"`）、姓名 `name`、头像路径 `photo`、单位 `affiliation`、职称 `position`、题目 `title`（不加书名号）和摘要 `abstract`。日期仅用于倒序排列。
+- 海外访学在 `_data/partners.yml` 对应学校的 `research_visits` 下维护。每人填写 `name`、`name_en` 和可选的访学时间 `period`。时间留空时隐藏。姓名独立填写，不关联成员档案。
 - 合作单位维护在 `_data/partners.yml`，每家机构填写 `name`、`logo`、`logo_alt` 和可选的 `link`。

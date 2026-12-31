@@ -10,10 +10,10 @@
 {% endfor %}
 {% if activity_photos.size > 0 %}
   {% assign activity_photos = activity_photos | sort_natural: 'name' | reverse %}
-  <section class="section activity-gallery" id="activities" aria-labelledby="activities-title">
+  <section class="section home-section activity-gallery" id="activities" aria-labelledby="activities-title">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title" id="activities-title">{{ page.t.activities | escape }}</h2>
+        <h2 class="section-title" id="activities-title">{{ page.t.lab_life | escape }}</h2>
         <div class="activity-controls" data-activity-controls hidden>
           <button type="button" aria-label="{{ page.t.previous_activity | escape }}" aria-controls="activity-photos" data-activity-prev>‹</button>
           <button type="button" aria-controls="activity-photos" data-activity-toggle data-start="{{ page.t.start_slides | escape }}" data-pause="{{ page.t.pause_slides | escape }}">{{ page.t.pause_slides | escape }}</button>

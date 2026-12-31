@@ -16,7 +16,8 @@
 | `projects.yml` | 科研项目、起止时间及相关链接 | `/research/` 项目区、`/projects/` |
 | `news.yml` | 新闻日期、封面、标题、摘要及详情链接 | `/news/` |
 | `members/*/profile.yml`（`graduated: true`） | 毕业生、学位及公开去向 | 团队页的毕业成员名单 |
-| `partners.yml` | 合作机构名称、标志及网站链接 | `/facilities/` 合作交流区 |
+| `invited_speakers.yml` | 特邀报告人、报告题目与摘要 | `/collaboration/#invited-speakers` |
+| `partners.yml` | 合作机构名称、标志及网站链接 | `/collaboration/#partners` |
 
 ## 通用维护规则
 
@@ -46,7 +47,8 @@
 | `team.cover`、`team.cover_alt` | 团队页合照路径及替代文本。合照留空时仅展示标题。 |
 | `contact.person` | 公开联系人。 |
 | `contact.email` | 邮箱地址，直接填写地址，模板会生成邮件链接。 |
-| `contact.join_email`、`contact.industry_email` | 分别为「加入我们」和「校企合作」设置邮箱，留空时使用 `contact.email`。 |
+| `contact.join_faculty` | 「加入我们」联系人的教师资料文件名（不含扩展名），从 `_data/faculty/` 读取姓名和邮箱。 |
+| `contact.join_email`、`contact.industry_email` | 招募邮箱留空时使用上述教师邮箱。校企合作邮箱留空时隐藏该栏目。 |
 | `contact.affiliation` | 所属学校、学院或机构。 |
 | `contact.address` | 实验室地址。 |
 | `contact.website` | 相关网站链接。 |
@@ -160,7 +162,7 @@
 
 ## partners.yml
 
-每条记录对应一个合作机构，在科研平台页的“合作交流”区按文件顺序展示。
+每条记录对应一个合作机构，在“合作交流”页的“合作单位”区按文件顺序展示。
 
 | 字段 | 作用 |
 | --- | --- |

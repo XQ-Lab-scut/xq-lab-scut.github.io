@@ -1,7 +1,7 @@
 # Run after a build, with the generated folder and optional repository path.
 root = ARGV.fetch(0, "_site")
 base = ARGV[1].to_s.delete_suffix("/")
-routes = ["/"] + %w[research facilities publications people news contact].map { |name| "/#{name}/" }
+routes = ["/"] + %w[research facilities publications people collaboration news contact].map { |name| "/#{name}/" }
 
 { "en" => "", "zh-CN" => "/zh" }.each do |lang, prefix|
   other = prefix.empty? ? "/zh" : ""

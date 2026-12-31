@@ -11,10 +11,8 @@
     {% if page.noindex or lab.show_examples %}<meta name="robots" content="noindex">{% endif %}
     {% assign origin = site.url | default: '' %}
     {% if origin != '' %}<link rel="canonical" href="{{ page.url | absolute_url | escape }}">{% endif %}
-    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
-    {% if page.head_include %}{% include {{ page.head_include }} %}{% endif %}
-    <link rel="stylesheet" href="{{ '/assets/css/site-footer.css' | relative_url }}">
     {% include header-assets.html %}
+    {% if page.head_include %}{% include {{ page.head_include }} %}{% endif %}
   </head>
   <body>
     <a class="skip-link" href="#main-content">{{ page.t.skip_main | escape }}</a>

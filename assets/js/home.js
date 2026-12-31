@@ -40,12 +40,13 @@ function startActivityGallery() {
   const photos = gallery.querySelector("#activity-photos");
   const viewer = gallery.querySelector("[data-activity-viewer]");
   if (viewer) startActivityViewer(photos, viewer);
-  const [first, second] = photos.children;
-  if (!second) return;
+  if (photos.children.length < 2) return;
+  const autoplay = photos.children.length > 3;
 
   const controls = gallery.querySelector("[data-activity-controls]");
   const toggle = controls.querySelector("[data-activity-toggle]");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  toggle.hidden = !autoplay;
   let paused = reducedMotion.matches;
   let visible = false;
   let hovered = false;
@@ -54,13 +55,26 @@ function startActivityGallery() {
     const limit = photos.scrollWidth - photos.clientWidth;
     if (limit <= 1) return;
 
+    const [first, second] = photos.children;
     const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
-    const current = Math.round(photos.scrollLeft / step);
+    if (step <= 0) return;
+    let current = Math.round(photos.scrollLeft / step);
     const last = Math.round(limit / step);
-    const target = current + direction;
-    const wraps = target > last || target < 0;
-    const left = target > last ? 0 : Math.min(limit, target < 0 ? limit : target * step);
-    photos.scrollTo({ left, behavior: wraps || reducedMotion.matches ? "instant" : "smooth" });
+
+    // Move one off-screen photo across the seam so each advance scrolls one frame.
+    if (direction > 0 && current >= last) {
+      photos.append(first);
+      current = last - 1;
+      photos.scrollTo({ left: current * step, behavior: "instant" });
+    } else if (direction < 0 && current === 0) {
+      photos.prepend(photos.lastElementChild);
+      current = 1;
+      photos.scrollTo({ left: step, behavior: "instant" });
+    }
+    photos.scrollTo({
+      left: Math.min(limit, (current + direction) * step),
+      behavior: reducedMotion.matches ? "instant" : "smooth",
+    });
   }
 
   function setPaused(value) {
@@ -76,19 +90,21 @@ function startActivityGallery() {
 
   controls.querySelector("[data-activity-prev]").addEventListener("click", () => move(-1));
   controls.querySelector("[data-activity-next]").addEventListener("click", () => move(1));
+  new ResizeObserver(updateControls).observe(photos);
+  updateControls();
+  if (!autoplay) return;
+
+  setPaused(paused);
   toggle.addEventListener("click", () => setPaused(!paused));
   reducedMotion.addEventListener("change", () => {
     if (reducedMotion.matches) setPaused(true);
   });
-  gallery.addEventListener("pointerenter", event => { hovered = event.pointerType === "mouse"; });
-  gallery.addEventListener("pointerleave", () => { hovered = false; });
-  new ResizeObserver(updateControls).observe(photos);
+  photos.addEventListener("pointerenter", event => { hovered = event.pointerType === "mouse"; });
+  photos.addEventListener("pointerleave", () => { hovered = false; });
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(photos);
-  setPaused(paused);
-  updateControls();
 
   window.setInterval(() => {
-    if (!paused && visible && !document.hidden && !hovered && !viewer?.open && !gallery.matches(":focus-within")) move(1);
+    if (!paused && visible && !document.hidden && !hovered && !viewer?.open && !photos.querySelector(":focus-visible") && !photos.matches(":focus-visible")) move(1);
   }, 4500);
 }
 

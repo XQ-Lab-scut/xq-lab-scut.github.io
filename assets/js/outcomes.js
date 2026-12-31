@@ -57,22 +57,32 @@ if (toolbar) {
   function applyCategoryLink() {
     const anchor = location.hash.slice(1);
     const target = typeButtons.find(button => button.id && button.id === anchor);
-    if (target || !anchor || anchor === 'browse') {
-      yearFilter.value = '';
+    if (target || !anchor || anchor === 'browse' || anchor === 'papers') {
+      yearFilter.value = new URLSearchParams(location.search).get('year') || '';
+      if (yearFilter.selectedIndex < 0) yearFilter.value = '';
       selectType(target || typeButtons[0]);
     }
+  }
+
+  function storeFilters() {
+    const url = new URL(location.href);
+    if (yearFilter.value) url.searchParams.set('year', yearFilter.value);
+    else url.searchParams.delete('year');
+    url.hash = typeButtons.find(button => button.dataset.outcomeType === selectedType).id;
+    history.replaceState(history.state, '', url);
+    window.dispatchEvent(new Event('filterschange'));
   }
 
   for (const button of typeButtons) {
     button.addEventListener('click', () => {
       if (button.dataset.outcomeType === selectedType) return;
       selectType(button);
-      history.replaceState(history.state, '', '#' + (button.id || 'browse'));
+      storeFilters();
     });
   }
 
   yearFilter.addEventListener('change', () => {
-    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+    storeFilters();
     limit = pageSize;
     updateList();
   });
@@ -159,7 +169,18 @@ if (showcase) {
     });
     document.addEventListener('visibilitychange', updatePlayback);
 
+    function showLinkedSlide() {
+      const index = slides.findIndex(slide => slide.id && slide.id === location.hash.slice(1));
+      if (index < 0) return;
+      playing = false;
+      showPage(Math.floor(index / slidesPerPage));
+      updatePlayback();
+      slides[index].scrollIntoView({ block: 'nearest' });
+    }
+
     showPage(0);
+    showLinkedSlide();
+    window.addEventListener('hashchange', showLinkedSlide);
     stage.classList.add('is-carousel');
     controls.hidden = false;
     updatePlayback();

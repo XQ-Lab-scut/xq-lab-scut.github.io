@@ -6,4 +6,19 @@
 # - image: "/assets/images/outcomes/project.jpg"
 #   alt: "机器人样机在实验台上执行抓取任务" # 替代文本，目录内图片省略时使用文件名
 #   caption: "机器人样机抓取演示"            # 可选，显示在图片下方
-[]
+- id: quadruped-obstacles
+  width: 1340
+  height: 628
+  note: "上排为仿真，下排为实拍"
+  note_en: "Simulation above, physical trials below"
+  image: "/assets/images/outcomes/ATG.png"
+  title: "四足机器人越障"
+  title_en: "Quadruped Obstacle Traversal"
+  homepage: true
+- id: mobile-manipulation
+  width: 1345
+  height: 863
+  image: "/assets/images/outcomes/AutoQM.png"
+  title: "移动抓取"
+  title_en: "Mobile Grasping"
+  homepage: true

@@ -7,6 +7,8 @@ hero_eyebrow_key: facilities_hero_eyebrow
 hero_description_key: facilities_hero_description
 photo_viewer: true
 ---
+{% include research-facilities.html %}
+
 <section class="section" id="platforms" aria-labelledby="platforms-title">
   <div class="container">
     <div class="section-head"><div><h2 id="platforms-title">{{ page.t.platforms | escape }}</h2></div></div>
@@ -16,7 +18,7 @@ photo_viewer: true
         {% assign lead = plaque.lead | strip %}
         <li>
           <a href="{{ image_url | escape }}" data-zoom aria-label="{{ page.t.enlarge_plaque | escape }} {{ plaque.name | escape }}">
-            <img src="{{ image_url | escape }}" alt="{{ page.t.plaque | escape }} {{ plaque.name | escape }}">
+            <img loading="lazy" src="{{ image_url | escape }}" alt="{{ page.t.plaque | escape }} {{ plaque.name | escape }}">
           </a>
           <h3>{{ plaque.name | escape }}</h3>
           {% if lead != '' %}<p>{{ page.t.lab_director | escape }} · {{ lead | escape }}</p>{% endif %}
@@ -41,5 +43,4 @@ photo_viewer: true
   </div>
 </section>
 
-{% include research-facilities.html %}
-{% include research-partners.html %}
+<a class="legacy-link" id="partners" href="{{ '/collaboration/' | prepend: page.prefix | relative_url }}">{{ page.t.collaboration | escape }}</a>

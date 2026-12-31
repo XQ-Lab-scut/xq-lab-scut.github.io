@@ -4,33 +4,37 @@ layout: default
 {% assign contact = site.data[page.locale].site.contact %}
 {% assign person = contact.person | default: '' | strip %}
 {% assign email = contact.email | default: '' | strip %}
-{% assign join_email = contact.join_email | default: '' | strip %}
+{% assign join_faculty = site.data[page.locale].faculty[contact.join_faculty] %}
+{% assign join_name = join_faculty.people_name | default: join_faculty.name | default: person %}
+{% assign join_email = contact.join_email | default: join_faculty.email | default: '' | strip %}
 {% assign industry_email = contact.industry_email | default: '' | strip %}
 {% assign affiliation = contact.affiliation | default: '' | strip %}
 {% assign address = contact.address | default: '' | strip %}
 {% assign visit_note = contact.visit_note | default: '' | strip %}
 {% capture website_url %}{% include href.html value=contact.website %}{% endcapture %}
 {% capture map_url %}{% include href.html value=contact.map_url %}{% endcapture %}
-{% assign join_email = join_email | default: email %}
-{% assign industry_email = industry_email | default: email %}
 <div class="contact-page">
-  <nav class="contact-breadcrumb" aria-label="{{ page.t.breadcrumb | escape }}">
-    <a href="{{ '/' | prepend: page.prefix | relative_url }}">{{ page.t.home | escape }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.title | escape }}</span>
-  </nav>
-
-  <section class="contact-hero" aria-labelledby="contact-title">
-    <div>
-      
-      <h1 id="contact-title">{{ page.title | escape }}</h1>
-      <p class="contact-lab-name">{{ site.data[page.locale].site.name | escape }}</p>
+  <div class="page-hero"><h1 id="contact-title">{{ page.title | escape }}</h1></div>
+  {% if join_email != '' or industry_email != '' %}
+    <div class="contact-grid">
+      {% if join_email != '' %}
+        <section class="contact-join" aria-labelledby="contact-join">
+          <h2 id="contact-join">{{ page.t.join | escape }}</h2>
+          <img class="join-logo" src="{{ '/assets/images/logo/xq.png' | relative_url }}" alt="{{ site.data[page.locale].site.name | escape }}" width="1448" height="1086">
+          <p>{{ page.t.join_text | escape }}</p>
+          <p class="join-contact">
+            {% if join_name != '' %}<strong>{{ join_name | escape }}</strong>{% endif %}
+            <a href="mailto:{{ join_email | escape }}">{{ join_email | escape }}</a>
+          </p>
+          {% assign school = contact.friendly_links | where: 'id', 'school' | first %}
+          {% if school.url and school.url != '' %}
+            {% capture school_link %}<a {% include link-attributes.html url=school.url %}>{{ page.t.join_school | escape }}</a>{% endcapture %}
+            <p>{{ page.t.join_details | escape | replace: '[school]', school_link }}</p>
+          {% endif %}
+        </section>
+      {% endif %}
+      {% if industry_email != '' %}{% include contact-card.html id='contact-industry' title=page.t.industry description=page.t.industry_text action=page.t.industry_action person=person email=industry_email %}{% endif %}
     </div>
-  </section>
-
-  {% if person != '' or join_email != '' or industry_email != '' %}
-  <div class="contact-grid">
-    {% include contact-card.html id='contact-join' title=page.t.join description=page.t.join_text action=page.t.join_action person=person email=join_email %}
-    {% include contact-card.html id='contact-industry' title=page.t.industry description=page.t.industry_text action=page.t.industry_action person=person email=industry_email %}
-  </div>
   {% endif %}
 
   <section class="contact-location" aria-labelledby="contact-address-title">
@@ -38,6 +42,9 @@ layout: default
       <span class="contact-location-mark" aria-hidden="true"></span>
       <h2 id="contact-address-title">{{ page.t.address | escape }}</h2>
     </div>
+    <p><strong>{{ site.data[page.locale].site.name | escape }}</strong></p>
+    {% if person != '' %}<p>{{ person | escape }}</p>{% endif %}
+    {% if email != '' %}<p><a href="mailto:{{ email | escape }}">{{ email | escape }}</a></p>{% endif %}
     {% if affiliation != '' %}<p class="contact-affiliation">{{ affiliation | escape }}</p>{% endif %}
     {% if address != '' %}<address>{{ address | escape | newline_to_br }}</address>
     {% else %}<p class="contact-empty">{{ page.t.no_address | escape }}</p>{% endif %}

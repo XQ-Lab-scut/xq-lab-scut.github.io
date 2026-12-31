@@ -27,7 +27,9 @@
         <a href="{{ '/research/' | prepend: page.prefix | relative_url }}#directions">{{ page.t.research_areas | escape }}</a>
         <a href="{{ '/research/' | prepend: page.prefix | relative_url }}#projects">{{ page.t.research_projects | escape }}</a>
         <a href="{{ '/facilities/' | prepend: page.prefix | relative_url }}#equipment">{{ page.t.equipment | escape }}</a>
-        <a href="{{ '/facilities/' | prepend: page.prefix | relative_url }}#partners">{{ page.t.partners | escape }}</a>
+        <a href="{{ '/collaboration/' | prepend: page.prefix | relative_url }}#invited-speakers">{{ page.t.speakers | escape }}</a>
+        <a href="{{ '/collaboration/' | prepend: page.prefix | relative_url }}#research-visits">{{ page.t.research_visits | escape }}</a>
+        <a href="{{ '/collaboration/' | prepend: page.prefix | relative_url }}#partners">{{ page.t.partner_list | escape }}</a>
         {% if footer_website != '' %}<p><a {% include link-attributes.html url=footer_website %}>{{ page.t.related_links | escape }}</a></p>{% endif %}
       </nav>
     </div>

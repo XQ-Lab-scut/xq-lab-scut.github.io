@@ -1,8 +1,16 @@
 (() => {
+  // Keep old bookmarks working after sections move to a different page.
+  function followLegacyLink() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches("a.legacy-link")) location.replace(target.href);
+  }
+  followLegacyLink();
+  window.addEventListener("hashchange", followLegacyLink);
+
   const menuButton = document.getElementById("menu-button");
   const navigation = document.getElementById("nav-links");
   const header = menuButton.closest(".site-header");
-  const mobile = window.matchMedia("(max-width: 900px)");
+  const mobile = window.matchMedia("(max-width: 960px)");
   const submenus = navigation.querySelectorAll(".nav-submenu");
   const languageSwitch = header.querySelector(".language-switch");
   const alternate = languageSwitch.getAttribute("href");
@@ -12,6 +20,7 @@
   syncLanguageLink();
   window.addEventListener("hashchange", syncLanguageLink);
   window.addEventListener("pageshow", syncLanguageLink);
+  window.addEventListener("filterschange", syncLanguageLink);
   languageSwitch.addEventListener("click", syncLanguageLink);
 
   let activeLink = null;
@@ -25,40 +34,32 @@
     activeLink?.setAttribute("aria-expanded", "true");
   }
 
-  function syncSubmenus() {
-    showSubmenu(null);
-    for (const menu of submenus) {
-      const link = menu.previousElementSibling;
-      if (mobile.matches) {
-        link.removeAttribute("aria-controls");
-        link.removeAttribute("aria-expanded");
-      } else {
-        link.setAttribute("aria-controls", menu.id);
-        link.setAttribute("aria-expanded", "false");
-      }
-    }
-  }
-
   for (const menu of submenus) {
     const item = menu.parentElement;
-    const link = menu.previousElementSibling;
+    const trigger = menu.previousElementSibling;
+    let pinned = false;
     item.addEventListener("pointerenter", event => {
-      if (!mobile.matches && event.pointerType === "mouse") showSubmenu(link);
+      if (!mobile.matches && event.pointerType === "mouse" && activeLink !== trigger) {
+        pinned = false;
+        showSubmenu(trigger);
+      }
     });
     item.addEventListener("pointerleave", () => {
-      if (activeLink !== link || menu.contains(document.activeElement)) return;
-      closeTimer = setTimeout(() => showSubmenu(null), 130);
+      if (mobile.matches || activeLink !== trigger || pinned || menu.contains(document.activeElement)) return;
+      closeTimer = setTimeout(() => showSubmenu(null), 150);
     });
     item.addEventListener("focusout", event => {
-      if (activeLink === link && !item.contains(event.relatedTarget)) showSubmenu(null);
+      if (activeLink === trigger && !item.contains(event.relatedTarget)) showSubmenu(null);
     });
-    link.addEventListener("focus", () => {
-      if (!mobile.matches && link.matches(":focus-visible")) showSubmenu(link);
+    trigger.addEventListener("click", () => {
+      pinned = activeLink !== trigger || !pinned;
+      showSubmenu(pinned ? trigger : null);
     });
-    link.addEventListener("keydown", event => {
-      if (mobile.matches || event.key !== "ArrowDown") return;
+    item.addEventListener("keydown", event => {
+      if (event.key !== "ArrowDown" || menu.contains(event.target)) return;
       event.preventDefault();
-      showSubmenu(link);
+      pinned = true;
+      showSubmenu(trigger);
       menu.querySelector("a")?.focus();
     });
   }
@@ -68,12 +69,16 @@
   }
 
   function setOpen(open) {
+    if (!open) showSubmenu(null);
     navigation.classList.toggle("open", open);
     menuButton.setAttribute("aria-expanded", String(open));
     menuButton.setAttribute("aria-label", open ? menuButton.dataset.close : menuButton.dataset.open);
   }
 
-  menuButton.addEventListener("click", () => setOpen(!isOpen()));
+  menuButton.addEventListener("click", event => {
+    setOpen(!isOpen());
+    if (isOpen() && event.detail === 0) navigation.querySelector("a")?.focus();
+  });
   navigation.addEventListener("click", event => {
     if (event.target.closest("a")) {
       showSubmenu(null);
@@ -85,6 +90,7 @@
     if (activeLink) {
       if (activeLink.parentElement.contains(document.activeElement)) activeLink.focus();
       showSubmenu(null);
+      return;
     }
     if (isOpen()) {
       setOpen(false);
@@ -97,8 +103,9 @@
   });
   mobile.addEventListener("change", () => {
     setOpen(false);
-    syncSubmenus();
   });
-  syncSubmenus();
+  header.addEventListener("focusout", event => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) setOpen(false);
+  });
   header.setAttribute("data-menu-ready", "");
 })();

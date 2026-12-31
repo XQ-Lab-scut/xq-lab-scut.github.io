@@ -1,48 +1,30 @@
 {% assign members = site.data[page.locale].people | where: 'homepage_featured', true %}
 {% unless site.data[page.locale].site.show_examples %}{% assign members = members | where_exp: 'item', 'item.example != true' %}{% endunless %}
 {% assign person = members | first %}
-{% assign official_people = site.data[page.locale].people | where_exp: 'item', 'item.example != true' %}
-{% assign doctoral_count = official_people | where: 'group', 'doctoral' | size %}
-{% assign masters_count = official_people | where: 'group', 'masters' | size %}
-{% assign example_student_counts = false %}
-{% if site.data[page.locale].site.show_examples and doctoral_count == 0 and masters_count == 0 %}
-  {% assign doctoral_count = site.data[page.locale].people | where: 'group', 'doctoral' | size %}
-  {% assign masters_count = site.data[page.locale].people | where: 'group', 'masters' | size %}
-  {% if doctoral_count > 0 or masters_count > 0 %}{% assign example_student_counts = true %}{% endif %}
-{% endif %}
-<section class="pi-section" id="people" aria-labelledby="pi-title">
-  <div class="container">
-    {% if person %}
-      {% capture photo_url %}{% include href.html value=person.avatar %}{% endcapture %}
-      {% capture profile_url %}{% include href.html value=person.homepage %}{% endcapture %}
-      {% assign bio_intro = person.homepage_bio | default: person.bio | default: '' | strip | newline_to_br | split: '<br />' | first | default: '' | strip %}
-      <div class="pi-panel">
-        {% if photo_url != '' %}
-          <img class="pi-photo" src="{{ photo_url | escape }}" alt="{{ person.avatar_alt | default: '' | escape }}" loading="lazy">
-        {% else %}
-          <div class="image-placeholder compact pi-photo" aria-hidden="true"><div class="placeholder-content"><svg class="placeholder-icon" viewBox="0 0 48 48"><circle cx="24" cy="17" r="7"/><path d="M11 40c0-9 5-14 13-14s13 5 13 14"/></svg><b>{{ page.t.photo_missing | escape }}</b></div></div>
-        {% endif %}
-        <div class="pi-content">
-          <span class="eyebrow">{{ page.t.people | escape }}{% if person.example == true %} · {{ page.t.sample_entry | escape }}{% endif %}</span>
-          <h2 id="pi-title">{{ person.name | default: page.t.name_missing | escape }}{% if person.role and person.role != '' %} <span>{{ person.homepage_role | default: person.role | escape }}</span>{% endif %}</h2>
-          {% if bio_intro != '' %}<p>{{ bio_intro | escape }}</p>
-          {% elsif person.interests and person.interests.size > 0 %}<p>{{ person.interests | join: page.t.separator | escape }}</p>{% endif %}
-          {% if person.homepage_credentials != blank %}<p lang="en">{{ person.homepage_credentials | escape }}</p>{% endif %}
-        </div>
-        {% if profile_url != '' %}<a {% include link-attributes.html url=profile_url %} class="btn-secondary">{{ page.t.view_profile | escape }}</a>{% endif %}
+<section class="container home-section" id="people" aria-labelledby="pi-title">
+  <h2 id="pi-title">{{ page.t.team_contact }}</h2>
+  {% if person %}
+    {% capture photo_url %}{% include href.html value=person.avatar %}{% endcapture %}
+    {% capture profile_url %}{% include href.html value=person.homepage %}{% endcapture %}
+    {% assign bio_intro = person.homepage_bio | default: person.bio | default: '' | strip | newline_to_br | split: '<br />' | first | default: '' | strip %}
+    <div class="pi-panel">
+      {% if photo_url != '' %}
+        <img class="pi-photo" src="{{ photo_url | escape }}" alt="{{ person.avatar_alt | default: '' | escape }}" loading="lazy">
+      {% else %}
+        <div class="image-placeholder compact pi-photo" aria-hidden="true"><div class="placeholder-content"><svg class="placeholder-icon" viewBox="0 0 48 48"><circle cx="24" cy="17" r="7"/><path d="M11 40c0-9 5-14 13-14s13 5 13 14"/></svg><b>{{ page.t.photo_missing | escape }}</b></div></div>
+      {% endif %}
+      <div class="pi-content">
+        <h3>{{ person.name | default: page.t.name_missing | escape }}</h3>
+        {% if person.role and person.role != '' %}<p class="pi-role">{{ person.homepage_role | default: person.role | escape }}</p>{% endif %}
+        {% if bio_intro != '' %}<p>{{ bio_intro | escape }}</p>
+        {% elsif person.interests and person.interests.size > 0 %}<p>{{ person.interests | join: page.t.separator | escape }}</p>{% endif %}
+        {% if person.homepage_credentials != blank %}<p lang="en">{{ person.homepage_credentials | escape }}</p>{% endif %}
+        {% if profile_url != '' %}<a {% include link-attributes.html url=profile_url %}>{{ page.t.view_profile }}</a>{% endif %}
       </div>
-    {% else %}
-      <h2 class="section-title" id="pi-title">{{ page.t.our_team | escape }}</h2>
-    {% endif %}
-    <section class="home-students" aria-labelledby="home-students-title">
-      <div>
-        <h3 id="home-students-title">{{ page.t.graduate_students | escape }}</h3>
-        {% if example_student_counts %}<p class="home-students-note">{{ page.t.sample_statistics | escape }}</p>{% endif %}
-      </div>
-      <dl class="home-student-counts">
-        <div><dt>{{ page.t.doctoral | escape }}</dt><dd><strong>{{ doctoral_count }}</strong></dd></div>
-        <div><dt>{{ page.t.masters | escape }}</dt><dd><strong>{{ masters_count }}</strong></dd></div>
-      </dl>
-    </section>
+    </div>
+  {% endif %}
+  <div class="text-links">
+    <a href="{{ '/people/' | prepend: page.prefix | relative_url }}">{{ page.t.meet_team }}</a>
+    <a href="{{ '/contact/' | prepend: page.prefix | relative_url }}">{{ page.t.contact_us }}</a>
   </div>
 </section>

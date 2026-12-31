@@ -136,7 +136,7 @@ XQ Lab/
 ├── _config.yml、Gemfile、.gitignore
 ├── index.html                       # v6 首页，使用独立文档结构
 ├── research.md、people.md、publications.html、projects.md
-├── news.md、alumni.md、contact.md、facilities.md
+├── news.md、alumni.md、contact.md、facilities.md、collaboration.md
 ├── members/                        # 成员资料和图片
 ├── achievement/                        # 论文、专利、竞赛和开源代码 CSV
 ├── _data/

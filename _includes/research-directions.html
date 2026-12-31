@@ -22,7 +22,7 @@
                 <h3>{{ direction.name | default: page.t.no_area | escape }}</h3>
               </div>
             </div>
-            {% if direction.description and direction.description != '' %}<p>{{ direction.description | escape | newline_to_br }}</p>{% endif %}
+            {% if direction.description and direction.description != '' %}<p>{% if direction.question %}<span class="question">{{ direction.question | escape }}</span>{% endif %}{{ direction.description | escape | newline_to_br }}</p>{% endif %}
             {% if direction.keywords.size > 0 %}<div class="tags">{% for keyword in direction.keywords %}<span class="tag">{{ keyword | escape }}</span>{% endfor %}</div>{% endif %}
             {% if detail_url != '' %}<ul class="record-links"><li><a {% include link-attributes.html url=detail_url %}>{{ page.t.explore | escape }}</a></li></ul>{% endif %}
           </article>

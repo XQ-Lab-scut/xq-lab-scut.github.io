@@ -42,7 +42,9 @@
 
 <li class="outcome-card" data-type="{{ outcome_type | escape }}" tabindex="-1">
   {% assign heading = heading | default: page.t.title_missing | escape %}
-  <h4><span class="outcome-type-label">{{ type_label | escape }}</span> {% if title_url != '' %}<a {% include link-attributes.html url=title_url %}>{{ heading }}</a>{% else %}{{ heading }}{% endif %}</h4>
+  {% assign level = 'h4' %}
+  {% if include.compact %}{% assign level = 'h3' %}<time>{{ outcome.year | escape }}</time>{% endif %}
+  <{{ level }}><span class="outcome-type-label">{{ type_label | escape }}</span> {% if title_url != '' %}<a {% include link-attributes.html url=title_url %}>{{ heading }}</a>{% else %}{{ heading }}{% endif %}</{{ level }}>
   {% if venue != '' or award != '' or contributors.size > 0 or patent_number != '' or outcome_month != '' or competition_url != '' or show_example_label %}
     <p class="outcome-citation">
       {% if venue != '' %}<span class="outcome-venue">{{ venue | escape }}</span>{% endif %}
@@ -72,7 +74,7 @@
     </p>
   {% endif %}
   {% assign keywords = outcome.keywords | join: '|' | split: '|' %}
-  {% if keywords.size > 0 %}
+  {% if keywords.size > 0 and include.compact != true %}
     <p class="outcome-keywords"><span>{{ page.t.keywords | escape }}</span> {{ keywords | join: ' · ' | escape }}</p>
   {% endif %}
 </li>

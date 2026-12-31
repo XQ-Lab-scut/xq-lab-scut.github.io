@@ -7,8 +7,10 @@
   image: "/assets/images/research/s2-planning.png"
   image_alt: "机器人识别桌上的金色方块，并在室内地图上规划接近目标的路径"
   image_alt_en: "A robot identifies a gold block on a table and plans a route to it on an indoor map."
-  description: "机器人如何把一句自然语言指令转化为可执行的任务？我们结合视觉、语言和空间信息，研究机器人如何识别操作对象、判断物体间的关系，并把复杂任务拆解为有先后顺序的步骤。当物体位置变化或某一步操作失败时，机器人需要根据现场反馈重新规划后续步骤。"
-  description_en: "How can a robot turn a spoken or written instruction into a sequence of actions? We combine visual, linguistic, and spatial information to identify target objects, infer how they relate to one another, and break complex tasks into ordered steps. When an object moves or an action fails, the robot uses feedback to revise its plan."
+  question: "机器人如何把一句自然语言指令转化为可执行的任务？"
+  description: "我们结合视觉、语言和空间信息，研究机器人如何识别操作对象、判断物体间的关系，并把复杂任务拆解为有先后顺序的步骤。当物体位置变化或某一步操作失败时，机器人需要根据现场反馈重新规划后续步骤。"
+  question_en: "How can a robot turn a spoken or written instruction into a sequence of actions?"
+  description_en: "We combine visual, linguistic, and spatial information to identify target objects, infer how they relate to one another, and break complex tasks into ordered steps. When an object moves or an action fails, the robot uses feedback to revise its plan."
   keywords: ["多模态感知", "指令理解", "空间推理", "任务分解", "技能选择", "动态重规划"]
   keywords_en: ["Multimodal perception", "Instruction understanding", "Spatial reasoning", "Task decomposition", "Skill selection", "Dynamic replanning"]
   full_name_en: "Embodied Intelligence S2 · Reasoning and Task Planning"
@@ -19,8 +21,10 @@
   image: "/assets/images/research/s1-skills.png"
   image_alt: "两条机械臂协作装配，左臂固定工件，右臂将金色插销对准孔位"
   image_alt_en: "One robotic arm holds a part while the other aligns a gold pin with a hole."
-  description: "围绕抓取、递送和双臂协同操作，研究机器人如何从人类示范和自主交互中学习动作。以抓取为例，机器人需要根据物体形状和朝向选择接近路径与手指姿态，再依据视觉和触觉反馈调整动作。我们关注学到的操作策略能否迁移到新的物体和场景。"
-  description_en: "We study how robots learn to grasp, hand over, and manipulate objects with two arms through human demonstrations and their own interactions. To grasp an object, for example, a robot must choose an approach and a finger configuration based on the object’s shape and orientation, then adjust its movements using visual and tactile feedback. We test how well these skills transfer to new objects and environments."
+  question: "机器人如何从人类示范和自主交互中学习抓取、递送和双臂协同操作？"
+  description: "以抓取为例，机器人需要根据物体形状和朝向选择接近路径与手指姿态，再依据视觉和触觉反馈调整动作。我们关注学到的操作策略能否迁移到新的物体和场景。"
+  question_en: "How can robots learn to grasp objects, hand them over and coordinate both arms by watching people and practicing on their own?"
+  description_en: "To grasp an object, for example, a robot must choose an approach and a finger configuration based on the object’s shape and orientation, then adjust its movements using visual and tactile feedback. We test how well these skills transfer to new objects and environments."
   keywords: ["视觉语言动作模型", "模仿学习", "强化学习", "灵巧操作", "双臂协同", "技能迁移"]
   keywords_en: ["Vision–language–action models", "Imitation learning", "Reinforcement learning", "Dexterous manipulation", "Bimanual coordination", "Skill transfer"]
   full_name_en: "Embodied Intelligence S1 · Robot Skill Learning"
@@ -31,8 +35,10 @@
   image: "/assets/images/research/s0-motion.png"
   image_alt: "人形机器人摆臂跨步向前奔跑，金色圆环标示运动关节"
   image_alt_en: "A humanoid robot runs with its joints highlighted by gold rings."
-  description: "机器人行走、伸手取物或接触工件时，需要实时协调各关节的运动与受力。我们结合机器人本体结构、关节驱动和传感反馈，研究如何将目标动作转化为关节位置、速度和力矩指令，重点解决负载变化下的平衡保持和接触过程中的柔顺控制问题。"
-  description_en: "Walking, reaching, and making contact with a workpiece require a robot to coordinate joint motion and forces in real time. We study how robot design, joint actuation, and sensory feedback translate a desired movement into joint position, velocity, and torque commands. Our focus is maintaining balance under changing loads and controlling compliance during contact."
+  question: "机器人行走、伸手取物或接触工件时，如何实时协调各关节的运动与受力？"
+  description: "我们结合机器人本体结构、关节驱动和传感反馈，研究如何将目标动作转化为关节位置、速度和力矩指令，重点解决负载变化下的平衡保持和接触过程中的柔顺控制问题。"
+  question_en: "How can a robot coordinate joint motion and forces in real time as it walks, reaches or touches a workpiece?"
+  description_en: "We study how robot design, joint actuation, and sensory feedback translate a desired movement into joint position, velocity, and torque commands. Our focus is maintaining balance under changing loads and controlling compliance during contact."
   keywords: ["本体设计", "关节驱动", "状态估计", "全身控制", "动态平衡", "柔顺控制"]
   keywords_en: ["Robot design", "Joint actuation", "State estimation", "Whole-body control", "Dynamic balance", "Compliant control"]
   full_name_en: "Embodied Intelligence S0 · Whole-Body Motion Control"
@@ -43,7 +49,9 @@
   image: "/assets/images/research/materials-manufacturing.png"
   image_alt: "3D 打印机正在成形桁架结构，旁边放有多层复合材料样件"
   image_alt_en: "A 3D printer builds a truss next to layered composite samples."
-  description: "面向金属和连续纤维增强复合材料，研究增材制造过程中工艺参数对微观结构、成形精度和力学性能的影响。在机器人焊接与磨削中，结合机器视觉和力反馈跟踪焊缝、调节接触力，并利用在线检测和数字孪生分析缺陷成因，优化加工参数。"
-  description_en: "We study how additive manufacturing parameters affect the microstructure, dimensional accuracy, and mechanical properties of metals and continuous fiber-reinforced composites. In robotic welding and grinding, we combine machine vision and force feedback to track seams and regulate contact forces. We use in-process inspection and digital twins to find the causes of defects and refine process settings."
+  question: "增材制造的工艺参数如何影响金属和连续纤维增强复合材料的微观结构、成形精度和力学性能？"
+  description: "在机器人焊接与磨削中，结合机器视觉和力反馈跟踪焊缝、调节接触力，并利用在线检测和数字孪生分析缺陷成因，优化加工参数。"
+  question_en: "How do additive manufacturing settings affect the microstructure, dimensional accuracy and mechanical properties of metals and continuous fiber-reinforced composites?"
+  description_en: "In robotic welding and grinding, we combine machine vision and force feedback to track seams and regulate contact forces. We use in-process inspection and digital twins to find the causes of defects and refine process settings."
   keywords: ["复合材料", "增材制造", "智能焊接", "机器人磨削", "缺陷检测", "数字孪生"]
   keywords_en: ["Composite materials", "Additive manufacturing", "Intelligent welding", "Robotic grinding", "Defect detection", "Digital twins"]

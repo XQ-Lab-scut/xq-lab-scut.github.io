@@ -2,9 +2,14 @@
   {% for item in include.records %}
     {% capture image_url %}{% include href.html value=item.image %}{% endcapture %}
     {% if image_url != '' %}
-      <figure class="outcomes-showcase-slide">
-        <img src="{{ image_url | escape }}" alt="{{ item.alt | default: '' | escape }}" loading="lazy" decoding="async">
-        {% if item.caption and item.caption != '' %}<figcaption>{{ item.caption | escape }}</figcaption>{% endif %}
+      <figure class="outcomes-showcase-slide"{% if item.id %} id="{{ item.id | escape }}"{% endif %}>
+        {% include highlight-image.html item=item %}
+        {% if item.title or item.caption %}
+          <figcaption>
+            {% if item.title %}<strong>{{ item.title | escape }}</strong>{% endif %}
+            {{ item.caption | default: item.note | escape }}
+          </figcaption>
+        {% endif %}
       </figure>
     {% endif %}
   {% endfor %}

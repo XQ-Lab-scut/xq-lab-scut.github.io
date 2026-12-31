@@ -5,31 +5,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#27539b">
+  <meta name="theme-color" content="#ffffff">
   <title>{{ page.title | escape }} · {{ lab_name | escape }}</title>
   <meta name="description" content="{{ page.description | default: lab.description | normalize_whitespace | escape }}">
   {% if lab.show_examples %}<meta name="robots" content="noindex">{% endif %}
   {% if site.url and site.url != '' %}<link rel="canonical" href="{{ page.url | absolute_url | escape }}">{% endif %}
-  <link rel="stylesheet" href="{{ '/assets/css/page-hero.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  {% include header-assets.html %}
   <link rel="stylesheet" href="{{ '/assets/css/research-projects.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {% if page.photo_viewer %}
     <link rel="stylesheet" href="{{ '/assets/css/photo-viewer.css' | relative_url }}">
     <script src="{{ '/assets/js/photo-viewer.js' | relative_url }}" defer></script>
   {% endif %}
-  <link rel="stylesheet" href="{{ '/assets/css/site-footer.css' | relative_url }}">
-  {% include header-assets.html %}
 </head>
 <body>
   <a class="skip-link" href="#main-content">{{ page.t.skip_main | escape }}</a>
   {% include header.html %}
   <main id="main-content" tabindex="-1">
-    <section class="page-hero research-banner" aria-labelledby="research-title">
-      <img class="research-banner-watermark" src="{{ '/assets/images/logo/logo.png' | relative_url }}" alt="" width="2716" height="2716">
-      <div class="page-hero-content">
-        <p class="page-hero-overline">{{ page.hero_eyebrow | escape }}</p>
-        <h1 id="research-title">{{ page.title | escape }}</h1>
-        {% if page.hero_description %}<p class="page-hero-description">{{ page.hero_description | escape }}</p>{% endif %}
-      </div>
+    <section class="container page-hero">
+      <h1 id="research-title">{{ page.title | escape }}</h1>
     </section>
     {{ content }}
   </main>

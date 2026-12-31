@@ -1,0 +1,2 @@
+{% capture highlight_url %}{% include href.html value=include.item.image %}{% endcapture %}
+<img src="{{ highlight_url | escape }}" alt="{{ include.item.alt | default: '' | escape }}"{% if include.item.width and include.item.height %} width="{{ include.item.width }}" height="{{ include.item.height }}"{% endif %} loading="lazy" decoding="async">

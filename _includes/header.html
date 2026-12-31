@@ -17,9 +17,22 @@
           <div class="nav-item">
             <a class="nav-main{% if item.path == '/contact/' %} nav-contact{% endif %}" {% include link-attributes.html url=header_link %}{% if page.route == item.path %} aria-current="page"{% endif %}>{{ item.label | escape }}</a>
             {% if item.sections.size > 0 %}
+              <button type="button" class="nav-disclosure" aria-label="{{ item.label | escape }} {{ page.t.submenu }}" aria-expanded="false" aria-controls="nav-submenu-{{ forloop.index }}">
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 5 4 4 4-4"/></svg>
+              </button>
               <ul class="nav-submenu" id="nav-submenu-{{ forloop.index }}" aria-label="{{ item.label | escape }}">
                 {% for section in item.sections %}
+                  {% if section.anchor == 'open-source-code' and site.data[page.locale].open_source_code.size == 0 %}{% continue %}{% endif %}
                   {% assign section_path = section.path | default: item.path %}
+                  {% if section_path == '/people/' %}
+                    {% if section.anchor == 'alumni' %}
+                      {% assign nav_group = site.data[page.locale].alumni %}
+                    {% else %}
+                      {% assign nav_group = site.data[page.locale].people | where: 'group', section.anchor %}
+                    {% endif %}
+                    {% unless header_lab.show_examples %}{% assign nav_group = nav_group | where_exp: 'person', 'person.example != true' %}{% endunless %}
+                    {% if nav_group.size == 0 %}{% continue %}{% endif %}
+                  {% endif %}
                   {% capture section_url %}{% include href.html value=section_path %}{% endcapture %}
                   {% if section_url != '' and section.label and section.anchor %}
                     <li><a href="{{ section_url | escape }}#{{ section.anchor | escape }}">{{ section.label | escape }}</a></li>

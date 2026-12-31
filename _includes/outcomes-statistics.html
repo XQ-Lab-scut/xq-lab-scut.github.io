@@ -12,11 +12,12 @@
 
 <section class="outcomes-statistics" id="overview" aria-labelledby="outcomes-statistics-title">
   <div class="outcomes-section-heading">
-    <h2 id="outcomes-statistics-title">{{ page.t.overview | escape }}</h2>
+    <h2 class="visually-hidden" id="outcomes-statistics-title">{{ page.t.overview | escape }}</h2>
     {% if statistics_are_examples %}<span class="outcomes-statistics-scope">{{ page.t.sample_statistics | escape }}</span>{% endif %}
   </div>
   <dl class="outcomes-metrics">
     <div class="outcomes-metric-total"><dt>{{ page.t.total_records | escape }}</dt><dd>{{ statistics_records.size }}</dd></div>
+    <div><dt>{{ page.t.all_papers }}</dt><dd>{{ journal_count | plus: conference_count }}</dd></div>
     <div><dt>{{ page.t.journal_articles | escape }}</dt><dd>{{ journal_count }}</dd></div>
     <div><dt>{{ page.t.conference_papers | escape }}</dt><dd>{{ conference_count }}</dd></div>
     <div><dt>{{ page.t.granted_patents | escape }}</dt><dd>{{ patent_count }}</dd></div>

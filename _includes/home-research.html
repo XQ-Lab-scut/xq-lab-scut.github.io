@@ -1,25 +1,21 @@
 {% assign directions = site.data[page.locale].research %}
 {% unless site.data[page.locale].site.show_examples %}{% assign directions = directions | where_exp: 'item', 'item.example != true' %}{% endunless %}
 {% assign directions = directions | sort: 'research_order', 'last' %}
-<section class="section research-section" id="research" aria-labelledby="research-title">
-  <div class="container">
-    <div class="section-header">
-      <div><h2 class="section-title" id="research-title">{{ page.t.our_research | escape }}</h2></div>
+<section class="container home-section research-section" id="research" aria-labelledby="research-title">
+  <div class="section-header"><h2 id="research-title">{{ page.t.research_areas | escape }}</h2></div>
+  {% if directions.size > 0 %}
+    <div class="research-grid">
+      {% for direction in directions %}
+        {% capture image_url %}{% include href.html value=direction.image %}{% endcapture %}
+        <a class="research-card" href="{{ '/research/' | prepend: page.prefix | relative_url }}#{{ direction.id | default: 'directions' | escape }}">
+          <div class="research-image">
+            {% if image_url != '' %}<img src="{{ image_url | escape }}" alt="{{ direction.image_alt | default: '' | escape }}" loading="lazy" decoding="async">{% endif %}
+          </div>
+          <h3>{{ direction.name | escape }}</h3>
+        </a>
+      {% endfor %}
     </div>
-    {% if directions.size > 0 %}
-      <div class="research-grid">
-        {% for direction in directions %}
-          {% capture image_url %}{% include href.html value=direction.image %}{% endcapture %}
-          <a class="research-card" href="{{ '/research/' | prepend: page.prefix | relative_url }}#{{ direction.id | default: 'directions' | escape }}">
-            <div class="research-image">
-              {% if image_url != '' %}<img src="{{ image_url | escape }}" alt="{{ direction.image_alt | default: '' | escape }}" loading="lazy" decoding="async">{% endif %}
-            </div>
-            <h3>{{ direction.name | escape }}</h3>
-          </a>
-        {% endfor %}
-      </div>
-    {% else %}
-      <p class="home-empty">{{ page.t.no_research | escape }}</p>
-    {% endif %}
-  </div>
+  {% else %}
+    <p class="home-empty">{{ page.t.no_research | escape }}</p>
+  {% endif %}
 </section>

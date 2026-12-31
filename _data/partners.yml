@@ -1,4 +1,4 @@
-# 科研平台页按本文件的顺序展示合作交流机构。
+# 合作交流页按本文件的顺序展示合作单位和海外访学记录。
 # 每条记录从顶格的「- name」开始，其余字段缩进两个空格。缺少标志时可省略 logo 和 logo_alt。
 # 如需标记测试数据，可在该条目中加上 example: true。_data/site.yml 中的 show_examples 为 true 时才会显示该条目。
 
@@ -35,6 +35,10 @@
   logo_alt: "奥克兰大学标志"
   logo_alt_en: "University of Auckland logo"
   link: "https://www.auckland.ac.nz/"
+  research_visits:
+    - name: "钟苗苗"
+      name_en: "Miaomiao Zhong"
+      period: ""  # 访学时间，按 YYYY.MM – YYYY.MM 填写，留空不显示
 - name: "意大利米兰理工大学"
   name_en: "Politecnico di Milano"
   logo: "/assets/images/partners/polimi.svg"

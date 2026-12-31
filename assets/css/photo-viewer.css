@@ -5,7 +5,7 @@
   max-block-size: var(--viewer-max-height);
   padding: 0;
   border: 0;
-  border-radius: 12px;
+  border-radius: 4px;
   background: #101a26;
   color: #fff;
 }

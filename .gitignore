@@ -7,13 +7,15 @@
 .DS_Store
 Thumbs.db
 
+# Join Us logo
+!/assets/images/logo/xq.png
+
 # Local design originals and superseded images excluded by Jekyll
 /assets/images/logo/X-Quest Lab 极简科技名片.png
 /assets/images/logo/XQ_规范优化_深底.png
 /assets/images/logo/XQ_规范优化_矢量.svg
 /assets/images/logo/XQ_规范优化_透明.png
 /assets/images/logo/XQ_规范建图_辅助线.svg
-/assets/images/logo/xq.png
 /assets/images/logo/黑色logo.png
 /assets/images/logo/黑色探索实验室T恤设计板.png
 /assets/images/reference/诺奖cxq.png
