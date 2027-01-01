@@ -13,7 +13,13 @@
 .faculty-interests span + span::before { content: " · "; color: var(--brand); }
 .faculty-contact { gap: 4px 12px; }
 .cohort-heading { margin-block: 28px 18px; }
-.cohort-heading h3 { color: var(--brand); font-size: 20px; }
+.cohort-heading h3 {
+  color: #075da8;
+  font-size: 22px;
+  font-weight: 700;
+  border-inline-start: 4px solid currentColor;
+  padding-inline-start: 10px;
+}
 .member-grid, .alumni-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
 .member-card { position: relative; isolation: isolate; border-top: 1px solid var(--line); padding-block: 20px; }
 .student-card-background { position: absolute; top: 8px; right: 0; width: 40%; height: 130px; object-fit: contain; object-position: right top; opacity: .12; z-index: -1; }
